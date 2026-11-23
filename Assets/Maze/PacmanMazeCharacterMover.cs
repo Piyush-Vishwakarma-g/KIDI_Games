@@ -123,6 +123,10 @@ public class PacmanMazeCharacterMover : MonoBehaviour
             UpdateSlider(currentLevel);
         }
     }
+    public void OnLevelUpBackButtonClick()
+    {
+        SceneManager.LoadScene("MazeTraverse");
+    }
 
     private void Update()
     {

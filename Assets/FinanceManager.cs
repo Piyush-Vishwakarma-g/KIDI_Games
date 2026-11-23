@@ -12,6 +12,7 @@ public class FinanceManager : MonoBehaviour
     public GameObject[] currencyFocus;
     public TMP_Text[] currencySymbols;
     public string currencySymbolText;
+    public Button OnConteinueBtn;
 
     public TMP_Text[] firstPannelCurrencySymbolText;
     public GameObject[] thirdPannelCurrencySymbol;
@@ -57,6 +58,10 @@ public class FinanceManager : MonoBehaviour
     {
         changePannel.SetActive(false);
         greatJobPanel.SetActive(false);
+        if (OnConteinueBtn != null)
+        {
+            OnConteinueBtn.interactable = false;
+        }
         AllCurrencyFocusOff();
         //thirdPannelCurrencySymbol[currentCurrencyIndex].SetActive(true);
     }
@@ -99,6 +104,129 @@ public class FinanceManager : MonoBehaviour
         }
         thirdPannelCurrencySymbol[currentCurrencyIndex].SetActive(true);
     }
+    public void OnItemSelectedUnSelected(GameObject focusItem)
+    {
+        if (focusItem == null)
+        {
+            Debug.LogError("Focus item is null.");
+            return;
+        }
+
+        bool isSelected = focusItem.activeSelf;
+        focusItem.SetActive(!isSelected);
+        CheckTotalSelectedItems();
+    }
+    public void OnContinueBtnClick()
+    {
+        int totalSelectedItems = 0;
+        bool shouldSpeakTotal = false;
+        for (int i = 0; i < fourSelectedItemIndexes.Length; i++)
+        {
+            fourSelectedItemIndexes[i] = -1;
+        }
+
+        for (int i = 0; i < selectedItemsAry.Length; i++)
+        {
+            if (selectedItemsAry[i] != null && selectedItemsAry[i].activeSelf)
+            {
+                if (totalSelectedItems < fourSelectedItemIndexes.Length)
+                {
+                    fourSelectedItemIndexes[totalSelectedItems] = i;
+                }
+
+                totalSelectedItems++;
+                if (totalSelectedItems == totalMaxSelectedItems)
+                {
+                    break;
+                }
+            }
+        }
+
+        Debug.Log("Total Selected Items: " + totalSelectedItems);
+        if (totalSelectedItems == 0)
+        {
+            return;
+        }
+
+        shouldSpeakTotal = !secondPanel.activeSelf;
+        secondPanel.SetActive(true);
+        firstPanel.SetActive(false);
+
+        for (int i = 0; i < fourSelectedItemIndexes.Length; i++)
+        {
+            if (fourSelectedItemIndexes[i] != -1)
+            {
+                int index = fourSelectedItemIndexes[i];
+                fourSelectedItemNames[i].text = selectedItemsNameAry[index];
+                fourSelectedItemPrices[i].text = selectedItemsPriceAry[index];
+                lastSelectedItemPrices[i].text = selectedItemsPriceAry[index];
+                lastSelectedItemNames[i].text = selectedItemsNameAry[index];
+                if (fourSelectedItemImages[i] == null)
+                {
+                    Debug.LogError($"Selected item image reference at slot {i} is not assigned.", this);
+                    continue;
+                }
+
+                if (selectedItemsSpriteAry[index] == null || selectedItemsSpriteAry[index].sprite == null)
+                {
+                    Debug.LogError($"Source sprite for selected item at index {index} is not assigned.", this);
+                    fourSelectedItemImages[i].enabled = false;
+                    if (lastSelectedItemImages[i] != null)
+                    {
+                        lastSelectedItemImages[i].enabled = false;
+                    }
+                    continue;
+                }
+
+                fourSelectedItemImages[i].sprite = selectedItemsSpriteAry[index].sprite;
+                fourSelectedItemImages[i].enabled = true;
+                if (lastSelectedItemImages[i] != null)
+                {
+                    lastSelectedItemImages[i].sprite = selectedItemsSpriteAry[index].sprite;
+                    lastSelectedItemImages[i].enabled = true;
+                }
+            }
+            else
+            {
+                fourSelectedItemNames[i].text = "";
+                fourSelectedItemPrices[i].text = "";
+                lastSelectedItemPrices[i].text = "";
+                lastSelectedItemNames[i].text = "";
+                if (fourSelectedItemImages[i] != null)
+                {
+                    fourSelectedItemImages[i].sprite = null;
+                    fourSelectedItemImages[i].enabled = false;
+                }
+                if (lastSelectedItemImages[i] != null)
+                {
+                    lastSelectedItemImages[i].sprite = null;
+                    lastSelectedItemImages[i].enabled = false;
+                }
+            }
+        }
+        totalPriceText.text = CalculateTotalPrice().ToString("F2");
+        totalPayOutText.text = CalculateTotalPrice().ToString("F2");
+        lastTotalPriceText.text = CalculateTotalPrice().ToString("F2");
+        if (lastSlider != null)
+        {
+            lastSlider.maxValue = float.Parse(totalPayOutText.text);
+        }
+        totalDepositMoney.text = totalDepositMoneyValue.ToString("F2");
+        totalChangeText.text = "0.00";
+        lastSliderText.text = 0.ToString("F2");
+        lastSlider.value = 0;
+        lastSpeakingText.text = "0.00 " + currencySymbolText;
+        totalTenderedCents = 0;
+
+        if (shouldSpeakTotal)
+        {
+            // StartCoroutine(SpeakTotalAfterDelay());
+            if (secondPanel.activeInHierarchy)
+            {
+                mobileTTS.SpeakTxt("The  total  is " + totalPriceText.text + ",  can  you  pay  the  cashier?");
+            }
+        }
+    }
 
     public void CheckTotalSelectedItems()
     {
@@ -131,6 +259,11 @@ public class FinanceManager : MonoBehaviour
             }
         }
 
+        if (OnConteinueBtn != null)
+        {
+            OnConteinueBtn.interactable = totalSelectedItems > 0;
+        }
+
         Debug.Log("Total Selected Items: " + totalSelectedItems);
         for (int i = 0; i < fourSelectedItemIndexes.Length; i++)
         {
@@ -150,11 +283,21 @@ public class FinanceManager : MonoBehaviour
                 if (selectedItemsSpriteAry[index] == null || selectedItemsSpriteAry[index].sprite == null)
                 {
                     Debug.LogError($"Source sprite for selected item at index {index} is not assigned.", this);
+                    fourSelectedItemImages[i].enabled = false;
+                    if (lastSelectedItemImages[i] != null)
+                    {
+                        lastSelectedItemImages[i].enabled = false;
+                    }
                     continue;
                 }
 
                 fourSelectedItemImages[i].sprite = selectedItemsSpriteAry[index].sprite;
-                lastSelectedItemImages[i].sprite = selectedItemsSpriteAry[index].sprite;
+                fourSelectedItemImages[i].enabled = true;
+                if (lastSelectedItemImages[i] != null)
+                {
+                    lastSelectedItemImages[i].sprite = selectedItemsSpriteAry[index].sprite;
+                    lastSelectedItemImages[i].enabled = true;
+                }
             }
             else
             {
@@ -165,6 +308,12 @@ public class FinanceManager : MonoBehaviour
                 if (fourSelectedItemImages[i] != null)
                 {
                     fourSelectedItemImages[i].sprite = null;
+                    fourSelectedItemImages[i].enabled = false;
+                }
+                if (lastSelectedItemImages[i] != null)
+                {
+                    lastSelectedItemImages[i].sprite = null;
+                    lastSelectedItemImages[i].enabled = false;
                 }
             }
         }
@@ -192,12 +341,11 @@ public class FinanceManager : MonoBehaviour
         }
     }
 
-    //private IEnumerator SpeakTotalAfterDelay()
-    //{
-       // yield return new WaitForSeconds(0.2f);
+    public void  OnBackBtnClick()
+    {
+       SceneManager.LoadScene("Finance");
 
-
-    //}
+    }
 
     private float CalculateTotalPrice()
     {
@@ -268,7 +416,7 @@ public class FinanceManager : MonoBehaviour
     {
         yield return new WaitForSeconds(1f);
 
-        mobileTTS.SpeakTxt("You succeeded, try it without the tablet.");
+       //s mobileTTS.SpeakTxt("You succeeded, try it without the tablet.");
         greatJobPanel.SetActive(true);
         StopCoroutine(ShowGreatJobPanelAfterDelay());
     }

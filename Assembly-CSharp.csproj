@@ -51,15 +51,19 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Assets\RobotPlantManager.cs" />
+    <Compile Include="Assets\FastIK\Scripts\FastIK\FastIKLook.cs" />
     <Compile Include="Assets\Maze\SpriteBlinker.cs" />
     <Compile Include="Assets\BlueTrain\TrainMobileTTs.cs" />
     <Compile Include="Assets\BagGame\Scripts\BagLevelData.cs" />
+    <Compile Include="Assets\FastIK\Scripts\Sample\SampleSinMover.cs" />
     <Compile Include="Assets\NamuFX\_SharedAssets\Scripts\Viewer.cs" />
     <Compile Include="Assets\MazeTraverseManager.cs" />
     <Compile Include="Assets\3D Laboratory Environment with Appratus\Liquid.cs" />
     <Compile Include="Assets\BlueTrain\TrainTryManager.cs" />
     <Compile Include="Assets\Scripts\MazeSceneAutoFixer.cs" />
+    <Compile Include="Assets\FastIK\Scripts\Sample\SampleProcedualAnimation.cs" />
     <Compile Include="Assets\AvatarGameManager.cs" />
+    <Compile Include="Assets\FastIK\Scripts\FastIK\FastIKCCD.cs" />
     <Compile Include="Assets\Scripts\TraversePathUnity6\TraversePathGame.cs" />
     <Compile Include="Assets\RectTransformLerp.cs" />
     <Compile Include="Assets\BagGame\Scripts\BagTryAgainJobManager.cs" />
@@ -67,6 +71,7 @@
     <Compile Include="Assets\Scripts\LevelUpManager.cs" />
     <Compile Include="Assets\Maze\TraverseGreatJobManager.cs" />
     <Compile Include="Assets\ChemistryLab1Manager.cs" />
+    <Compile Include="Assets\Ash Assets\Control Rig\Scripts\Rig_References.cs" />
     <Compile Include="Assets\Scripts\GreatJobManager.cs" />
     <Compile Include="Assets\Lab4SimpleUIDrag.cs" />
     <Compile Include="Assets\WaypointMover.cs" />
@@ -78,6 +83,7 @@
     <Compile Include="Assets\Scripts\TraversePathUnity6\PathVisual.cs" />
     <Compile Include="Assets\Scripts\ShapeTracer.cs" />
     <Compile Include="Assets\Scripts\UnityMessageManager.cs" />
+    <Compile Include="Assets\FastIK\Scripts\FastIK\FastIKFabric.cs" />
     <Compile Include="Assets\Scripts\DraggableContainer.cs" />
     <Compile Include="Assets\3D Laboratory Environment with Appratus\Liquid\Scripts\MotionDetect.cs" />
     <Compile Include="Assets\TraverseLevelUpManager.cs" />
@@ -109,6 +115,7 @@
     <Compile Include="Assets\Waypoints.cs" />
     <Compile Include="Assets\LabOneSimpleUIDrag.cs" />
     <Compile Include="Assets\Scripts\DraggableSafetyItem.cs" />
+    <Compile Include="Assets\FastIK\Scripts\Sample\SampleRotator.cs" />
     <Compile Include="Assets\BlueTrain\TrainSimpleUIDrag.cs" />
     <Compile Include="Assets\Scripts\LevelData.cs" />
     <Compile Include="Assets\BagGame\Scripts\BagGreatJobManager.cs" />
@@ -134,6 +141,7 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="Assets\TextMesh Pro\Shaders\TMPro.cginc" />
+    <None Include="Assets\FastIK\Documentation.txt" />
     <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF-Mobile Overlay.shader" />
     <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF-Mobile-2-Pass.shader" />
     <None Include="Assets\TextMesh Pro\Shaders\TMP_Bitmap.shader" />
@@ -152,6 +160,7 @@
     <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF-Mobile SSD.shader" />
     <None Include="Assets\TextMesh Pro\Resources\LineBreaking Leading Characters.txt" />
     <None Include="Assets\TextMesh Pro\Shaders\TMPro_Properties.cginc" />
+    <None Include="Assets\Ash Assets\Control Rig\Documentation\Documentation.txt" />
     <None Include="Assets\TextMesh Pro\Shaders\TMPro_Surface.cginc" />
     <None Include="Assets\Scripts\TraversePathUnity6\README.txt" />
     <None Include="Assets\Fonts\montserrat\OFL.txt" />
@@ -1307,6 +1316,14 @@
       <HintPath>Library\ScriptAssemblies\Unity.EditorCoroutines.Editor.dll</HintPath>
       <Private>False</Private>
     </Reference>
+    <Reference Include="Unity.Animation.Rigging.Editor">
+      <HintPath>Library\ScriptAssemblies\Unity.Animation.Rigging.Editor.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Unity.VSCode.Editor">
+      <HintPath>Library\ScriptAssemblies\Unity.VSCode.Editor.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
     <Reference Include="PPv2URPConverters">
       <HintPath>Library\ScriptAssemblies\PPv2URPConverters.dll</HintPath>
       <Private>False</Private>
@@ -1359,12 +1376,12 @@
       <HintPath>Library\ScriptAssemblies\Unity.Rider.Editor.dll</HintPath>
       <Private>False</Private>
     </Reference>
-    <Reference Include="Unity.AI.Navigation.Editor.ConversionSystem">
-      <HintPath>Library\ScriptAssemblies\Unity.AI.Navigation.Editor.ConversionSystem.dll</HintPath>
+    <Reference Include="Unity.Animation.Rigging">
+      <HintPath>Library\ScriptAssemblies\Unity.Animation.Rigging.dll</HintPath>
       <Private>False</Private>
     </Reference>
-    <Reference Include="Unity.RenderPipelines.ShaderGraph.ShaderGraphLibrary">
-      <HintPath>Library\ScriptAssemblies\Unity.RenderPipelines.ShaderGraph.ShaderGraphLibrary.dll</HintPath>
+    <Reference Include="Unity.AI.Navigation.Editor.ConversionSystem">
+      <HintPath>Library\ScriptAssemblies\Unity.AI.Navigation.Editor.ConversionSystem.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="Unity.RenderPipelines.Core.Runtime">
@@ -1377,6 +1394,10 @@
     </Reference>
     <Reference Include="Unity.VisualScripting.Flow">
       <HintPath>Library\ScriptAssemblies\Unity.VisualScripting.Flow.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Unity.RenderPipelines.ShaderGraph.ShaderGraphLibrary">
+      <HintPath>Library\ScriptAssemblies\Unity.RenderPipelines.ShaderGraph.ShaderGraphLibrary.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="Unity.TextMeshPro.Editor">

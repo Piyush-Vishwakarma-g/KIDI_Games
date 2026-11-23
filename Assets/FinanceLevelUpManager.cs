@@ -24,7 +24,7 @@ public class FinanceLevelUpManager : MonoBehaviour
 
     private IEnumerator DisTryAgainRoutine()
     {
-        yield return new WaitForSeconds(4f);
+        yield return new WaitForSeconds(2f);
         mobileTTS.SpeakTxt("Bravo! Well done You succeeded, try it without the tablet.");
         //yield return new WaitForSeconds(4f);
         //LevelData.instance.targetIndex=0;

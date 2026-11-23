@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
+using UnityEngine.SceneManagement;
 
 
 public class BagGameManager : MonoBehaviour
@@ -72,6 +73,10 @@ public class BagGameManager : MonoBehaviour
             audioSource.PlayOneShot(BravoSound);
         }
 
+    }
+    public void OnBackButtonClick()
+    {
+        SceneManager.LoadScene("BagGame");
     }
     public void PlayGoodJobAudio()
     {

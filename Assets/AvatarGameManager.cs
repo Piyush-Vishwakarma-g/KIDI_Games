@@ -128,6 +128,10 @@ public Button femaleBtn;
     // =========================
     // EMOTION
     // =========================
+    public void OnBackButtonClick()
+    {
+        SceneManager.LoadScene("AvatarGame");
+    }
 
     public void SelectEmotion(int index)
     {

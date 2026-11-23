@@ -92,19 +92,19 @@ public class ChemistryLab1Manager : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     public void OnBtnClick()
     {
-        //bool allChildrenActive = true;
-        // for (int i = 0; i < targetObject.transform.childCount; i++)
-        // {
-        //     Transform child = targetObject.transform.GetChild(i);
+        bool allChildrenActive = true;
+        for (int i = 0; i < targetObject.transform.childCount; i++)
+        {
+            Transform child = targetObject.transform.GetChild(i);
 
-        //     if (!child.gameObject.activeSelf)
-        //     {
-        //         allChildrenActive = false;
-        //         break;
-        //     }
-        // }
+            if (!child.gameObject.activeSelf)
+            {
+                allChildrenActive = false;
+                break;
+            }
+        }
 
-        // continueButton.interactable = allChildrenActive;
+        continueButton.interactable = allChildrenActive;
     }
     public void CheckAllUnableObjects()
     {

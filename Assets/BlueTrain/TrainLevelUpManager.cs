@@ -72,4 +72,8 @@ public class TrainLevelUpManager : MonoBehaviour
             disableCoroutine = null;
         }
     }
+    public void OnBackButtonClick()
+    {
+        SceneManager.LoadScene("TrainGame");
+    }
 }

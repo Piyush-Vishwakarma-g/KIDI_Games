@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class RectTransformLerp : MonoBehaviour
@@ -41,6 +42,10 @@ public class RectTransformLerp : MonoBehaviour
             StopAllCoroutines();
             StartCoroutine(SmoothCopyRoutine(sourceRect, targetRect, duration, matchWorldSpace));
         }
+    }
+    public void OnBackButtonClick()
+    {
+        SceneManager.LoadScene("Robot");
     }
 
     public IEnumerator SmoothCopyRoutine(RectTransform source, RectTransform target, float animDuration, bool worldSpace)
