@@ -20,7 +20,7 @@ public class RectTransformLerp : MonoBehaviour
     [Header("Animation Settings")]
     public float duration = 0.5f; // Move hone mein kitna time lagega (seconds)
 
-    [Tooltip("Check this if source and target have different parents/hierarchy")]
+    [Tooltip("Force world-space positioning. Different parents are handled automatically.")]
     public bool matchWorldSpace = false;
     public int startIndex = 4; // Starting index for the tileRects array
 
@@ -51,8 +51,9 @@ public class RectTransformLerp : MonoBehaviour
     public IEnumerator SmoothCopyRoutine(RectTransform source, RectTransform target, float animDuration, bool worldSpace)
     {
         float time = 0;
+        bool useWorldSpace = worldSpace || source.parent != target.parent;
 
-        if (worldSpace)
+        if (useWorldSpace)
         {
             // --- WORLD SPACE LERP (Different Parents / Canvases) ---
             Vector3 startPos = target.position;

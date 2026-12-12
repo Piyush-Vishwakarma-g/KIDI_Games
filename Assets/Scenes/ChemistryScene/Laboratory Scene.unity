@@ -1248,6 +1248,11 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 174471944}
   m_Mesh: {fileID: 5381851483039465521, guid: d5115cde9ac0ed445b706b0b7e182669, type: 3}
+--- !u!1 &199351853 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8369000624186758822, guid: ff1fb4a606238ab428a730f34d22578c, type: 3}
+  m_PrefabInstance: {fileID: 1889475073}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &214843729
 GameObject:
   m_ObjectHideFlags: 0
@@ -33587,6 +33592,8 @@ MonoBehaviour:
   rotationSpeed: 4
   sodaAnim: {fileID: 1716335020}
   showDebugLogs: 1
+  rigReferences: {fileID: 0}
+  rightHandLocalOffset: {x: 0, y: -10, z: -4}
 --- !u!1 &1367829038
 GameObject:
   m_ObjectHideFlags: 0
@@ -42218,6 +42225,7 @@ MonoBehaviour:
   speakButton4: {fileID: 607186084}
   bakingSoda: {fileID: 518374173}
   vinegar: {fileID: 4903953824592905775}
+  IntractableModelObject: {fileID: 199351853}
   targetObject: {fileID: 34372419}
   titleObject: {fileID: 1956658856}
   continueButton: {fileID: 1939771409}
@@ -49719,15 +49727,15 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 6328442105626840770, guid: ff1fb4a606238ab428a730f34d22578c, type: 3}
       propertyPath: m_LocalScale.x
-      value: 1.693
+      value: 2.73
       objectReference: {fileID: 0}
     - target: {fileID: 6328442105626840770, guid: ff1fb4a606238ab428a730f34d22578c, type: 3}
       propertyPath: m_LocalScale.y
-      value: 1.693
+      value: 2.73
       objectReference: {fileID: 0}
     - target: {fileID: 6328442105626840770, guid: ff1fb4a606238ab428a730f34d22578c, type: 3}
       propertyPath: m_LocalScale.z
-      value: 1.693
+      value: 2.73
       objectReference: {fileID: 0}
     - target: {fileID: 6328442105626840770, guid: ff1fb4a606238ab428a730f34d22578c, type: 3}
       propertyPath: m_LocalPosition.x
@@ -49735,11 +49743,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6328442105626840770, guid: ff1fb4a606238ab428a730f34d22578c, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.46
+      value: -0.81
       objectReference: {fileID: 0}
     - target: {fileID: 6328442105626840770, guid: ff1fb4a606238ab428a730f34d22578c, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -0.07
+      value: 0.57
       objectReference: {fileID: 0}
     - target: {fileID: 6328442105626840770, guid: ff1fb4a606238ab428a730f34d22578c, type: 3}
       propertyPath: m_LocalRotation.w
@@ -49775,7 +49783,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8369000624186758822, guid: ff1fb4a606238ab428a730f34d22578c, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -112068,6 +112076,9 @@ MonoBehaviour:
   sodaAnim: {fileID: 1716335020}
   mixAnim: {fileID: 1634523324}
   showDebugLogs: 1
+  rigReferences: {fileID: 0}
+  rightHandLocalOffset: {x: 0, y: 0, z: 0}
+  handContactInset: 0.08
 --- !u!1001 &8752690095393974081
 PrefabInstance:
   m_ObjectHideFlags: 0

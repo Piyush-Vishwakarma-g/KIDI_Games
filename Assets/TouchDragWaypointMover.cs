@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using ControlRig;
 
 public class TouchDragWaypointMover : MonoBehaviour
 {
@@ -21,6 +22,13 @@ public class TouchDragWaypointMover : MonoBehaviour
     [SerializeField]
     private bool showDebugLogs = true;
 
+    [Header("Right Hand Rig")]
+    [SerializeField]
+    private Rig_References rigReferences;
+
+    [SerializeField]
+    private Vector3 rightHandLocalOffset;
+
     private Transform currentWaypoint;
     private Transform originalWaypoint;
     private Vector3 originalPosition;
@@ -28,10 +36,16 @@ public class TouchDragWaypointMover : MonoBehaviour
     private bool isDragging;
     private Plane dragPlane;
 
+    private void Awake()
+    {
+        EnsureDraggableCollider();
+    }
+
     private void Start()
     {
         originalPosition = transform.position;
         originalRotation = transform.rotation.eulerAngles;
+        EnsureDraggableCollider();
 
         if (dragCamera == null)
         {
@@ -103,6 +117,10 @@ public class TouchDragWaypointMover : MonoBehaviour
             transform.rotation = Quaternion.Euler(originalRotation);
             currentWaypoint = originalWaypoint;
             isDragging = false;
+            if (rigReferences != null)
+            {
+                rigReferences.EndRightHandFollow();
+            }
 
             if (showDebugLogs)
             {
@@ -152,6 +170,7 @@ public class TouchDragWaypointMover : MonoBehaviour
     {
         Ray ray = dragCamera.ScreenPointToRay(touchPosition);
 
+        EnsureDraggableCollider();
         RaycastHit[] hits = Physics.RaycastAll(ray);
         RaycastHit? draggableHit = null;
 
@@ -179,6 +198,19 @@ public class TouchDragWaypointMover : MonoBehaviour
             isDragging = true;
             dragPlane = new Plane(Vector3.up, transform.position);
 
+            rigReferences = ResolveRigReferences(draggableHit.Value.collider);
+            if (rigReferences != null)
+            {
+                Transform rightHand = rigReferences.RightHandRig != null
+                    ? rigReferences.RightHandRig.data.tip
+                    : null;
+                Vector3 handContactOffset = rightHand != null
+                    ? transform.InverseTransformPoint(rightHand.position) +
+                      rightHandLocalOffset
+                    : rightHandLocalOffset;
+                rigReferences.BeginRightHandFollow(transform, handContactOffset);
+            }
+
             if (showDebugLogs)
             {
                 Debug.Log("DRAG START HO GAYA: " + gameObject.name);
@@ -192,6 +224,93 @@ public class TouchDragWaypointMover : MonoBehaviour
         {
             Debug.LogWarning("Raycast did not hit an object. Check the collider or camera.");
         }
+    }
+
+    private void EnsureDraggableCollider()
+    {
+        Collider[] colliders = GetComponentsInChildren<Collider>(true);
+
+        if (colliders.Length > 0)
+        {
+            foreach (Collider collider in colliders)
+            {
+                if (collider != null)
+                {
+                    collider.enabled = true;
+                }
+            }
+
+            return;
+        }
+
+        Renderer[] renderers = GetComponentsInChildren<Renderer>(true);
+        if (renderers.Length == 0)
+        {
+            gameObject.AddComponent<BoxCollider>();
+            return;
+        }
+
+        Bounds worldBounds = new Bounds(renderers[0].bounds.center, renderers[0].bounds.size);
+        for (int i = 1; i < renderers.Length; i++)
+        {
+            worldBounds.Encapsulate(renderers[i].bounds);
+        }
+
+        BoxCollider boxCollider = gameObject.AddComponent<BoxCollider>();
+        boxCollider.center = transform.InverseTransformPoint(worldBounds.center);
+
+        Vector3 localSize = transform.InverseTransformVector(worldBounds.size);
+        boxCollider.size = new Vector3(
+            Mathf.Abs(localSize.x),
+            Mathf.Abs(localSize.y),
+            Mathf.Abs(localSize.z)
+        );
+    }
+
+    private Rig_References ResolveRigReferences(Collider draggableCollider)
+    {
+        if (rigReferences != null)
+        {
+            return rigReferences;
+        }
+
+        GameObject modelObject = ChemistryLab1Manager.instance != null
+            ? ChemistryLab1Manager.instance.IntractableModelObject
+            : null;
+        if (modelObject != null)
+        {
+            rigReferences = modelObject.GetComponentInChildren<Rig_References>(true);
+            if (rigReferences != null)
+            {
+                return rigReferences;
+            }
+        }
+
+        Rig_References[] candidates =
+            FindObjectsByType<Rig_References>(FindObjectsSortMode.None);
+        float closestDistanceSquared = float.PositiveInfinity;
+
+        foreach (Rig_References candidate in candidates)
+        {
+            if (candidate.RightHandRig == null ||
+                candidate.RightHandRig.data.tip == null ||
+                candidate.RightHandRig.data.target == null)
+            {
+                continue;
+            }
+
+            Vector3 closestPoint =
+                draggableCollider.ClosestPoint(candidate.RightHandRig.data.tip.position);
+            float distanceSquared =
+                (candidate.RightHandRig.data.tip.position - closestPoint).sqrMagnitude;
+            if (distanceSquared < closestDistanceSquared)
+            {
+                closestDistanceSquared = distanceSquared;
+                rigReferences = candidate;
+            }
+        }
+
+        return rigReferences;
     }
 
     private void DragAlongPath(Vector2 touchPosition)

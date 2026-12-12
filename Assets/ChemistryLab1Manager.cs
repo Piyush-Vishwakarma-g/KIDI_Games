@@ -19,7 +19,7 @@ public class ChemistryLab1Manager : MonoBehaviour
     public Button speakButton4;
     public GameObject bakingSoda;
     public GameObject vinegar;
-    
+    public GameObject IntractableModelObject;
     public GameObject targetObject;
     public GameObject titleObject;
     public Button continueButton;
@@ -49,6 +49,11 @@ public class ChemistryLab1Manager : MonoBehaviour
     }
     void Start()
     {
+        if (IntractableModelObject != null)
+        {
+            IntractableModelObject.SetActive(false);
+        }
+
         continueButton.interactable = false;
         modelUI.SetActive(false);
         modelUI2.SetActive(false);
@@ -154,6 +159,16 @@ public class ChemistryLab1Manager : MonoBehaviour
         modelstable.SetActive(true);
         modelUI.SetActive(true);
         btnUI.SetActive(false);
+        if (IntractableModelObject != null)
+        {
+            IntractableModelObject.SetActive(true);
+            IntractableModelObject.transform.localPosition = new Vector3(0.00690759998f,0.300669998f,0.550000012f);
+            var rigReferences = IntractableModelObject.GetComponentInChildren<ControlRig.Rig_References>();
+            if (rigReferences != null)
+            {
+                rigReferences.SetHandsRelaxed();
+            }
+        }
         bakingSoda.GetComponent<TouchDragWaypointMover>().enabled = false ;
         vinegar.GetComponent<TouchDragVinegarWaypointMover>().enabled = false;
         for (int i = 0; i < targetObject.transform.childCount; i++)

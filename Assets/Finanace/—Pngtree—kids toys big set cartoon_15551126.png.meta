@@ -1,0 +1,858 @@
+fileFormatVersion: 2
+guid: ee0b27194a6d14b4d86e10e30dde5355
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 0
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 1024
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: "\u2014Pngtree\u2014kids toys big set cartoon_15551126_0"
+      rect:
+        serializedVersion: 2
+        x: 158
+        y: 2999
+        width: 748
+        height: 962
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 43d8b2b8c0d1698499d3a5fe2a3bae76
+      internalID: 570968319
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u2014Pngtree\u2014kids toys big set cartoon_15551126_1"
+      rect:
+        serializedVersion: 2
+        x: 958
+        y: 3182
+        width: 944
+        height: 720
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 32f700e668fda7240aa5991d7c2f1951
+      internalID: 1578349646
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u2014Pngtree\u2014kids toys big set cartoon_15551126_2"
+      rect:
+        serializedVersion: 2
+        x: 1962
+        y: 3230
+        width: 608
+        height: 664
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8b3bdf3f779bfbc4f8b5dbd1a0dda3e1
+      internalID: -1338239882
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u2014Pngtree\u2014kids toys big set cartoon_15551126_3"
+      rect:
+        serializedVersion: 2
+        x: 2626
+        y: 3262
+        width: 852
+        height: 696
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7049f13065967514187893abdfbad6f5
+      internalID: 584319989
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u2014Pngtree\u2014kids toys big set cartoon_15551126_4"
+      rect:
+        serializedVersion: 2
+        x: 3407
+        y: 3192
+        width: 603
+        height: 806
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e3dcb6e99b98d2d4e928013c9743f49e
+      internalID: 2098039888
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u2014Pngtree\u2014kids toys big set cartoon_15551126_5"
+      rect:
+        serializedVersion: 2
+        x: 154
+        y: 1658
+        width: 1024
+        height: 1288
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 75c8f54527f92fc458f81da6a2906cbf
+      internalID: 171251690
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u2014Pngtree\u2014kids toys big set cartoon_15551126_6"
+      rect:
+        serializedVersion: 2
+        x: 730
+        y: 2482
+        width: 368
+        height: 592
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2f0b19d2b86243847ad9e4722edbe3ef
+      internalID: 912176640
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u2014Pngtree\u2014kids toys big set cartoon_15551126_7"
+      rect:
+        serializedVersion: 2
+        x: 1246
+        y: 2400
+        width: 1260
+        height: 786
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d023c8c8778002a47b7ba2fbcbb7099d
+      internalID: 2046827649
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u2014Pngtree\u2014kids toys big set cartoon_15551126_8"
+      rect:
+        serializedVersion: 2
+        x: 2590
+        y: 2414
+        width: 664
+        height: 820
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 348c73e3ee968424c8c54a2190db8b44
+      internalID: -876131412
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u2014Pngtree\u2014kids toys big set cartoon_15551126_9"
+      rect:
+        serializedVersion: 2
+        x: 3264
+        y: 2714
+        width: 682
+        height: 420
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 327a081a26ce97c41b022e2adb570448
+      internalID: 1533581613
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u2014Pngtree\u2014kids toys big set cartoon_15551126_10"
+      rect:
+        serializedVersion: 2
+        x: 1014
+        y: 1998
+        width: 828
+        height: 448
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 688582d2d76920a40b696aedc60e1038
+      internalID: -1127124969
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u2014Pngtree\u2014kids toys big set cartoon_15551126_11"
+      rect:
+        serializedVersion: 2
+        x: 1198
+        y: 2442
+        width: 11
+        height: 8
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 79e0fe817b8b0cc4589e0f026046166f
+      internalID: 1741162195
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u2014Pngtree\u2014kids toys big set cartoon_15551126_12"
+      rect:
+        serializedVersion: 2
+        x: 1918
+        y: 1858
+        width: 602
+        height: 664
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e90ed403c3f1c084eb10369aafc7c094
+      internalID: 2021374758
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u2014Pngtree\u2014kids toys big set cartoon_15551126_13"
+      rect:
+        serializedVersion: 2
+        x: 3190
+        y: 1974
+        width: 756
+        height: 680
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4dd6e799d5580e547acdeea9b754efa0
+      internalID: -1289018879
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u2014Pngtree\u2014kids toys big set cartoon_15551126_14"
+      rect:
+        serializedVersion: 2
+        x: 2591
+        y: 1946
+        width: 535
+        height: 432
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7e731f68c2c29214591123a8e085ba70
+      internalID: 753750312
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u2014Pngtree\u2014kids toys big set cartoon_15551126_15"
+      rect:
+        serializedVersion: 2
+        x: 2394
+        y: 830
+        width: 919
+        height: 1084
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b52217960eb0f0542ac489346b810052
+      internalID: 929819563
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u2014Pngtree\u2014kids toys big set cartoon_15551126_16"
+      rect:
+        serializedVersion: 2
+        x: 2774
+        y: 1910
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3a8f82c4391943948a13b5a698f53502
+      internalID: 1052207221
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u2014Pngtree\u2014kids toys big set cartoon_15551126_17"
+      rect:
+        serializedVersion: 2
+        x: 430
+        y: 1654
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2378639382c5cdc4d98f3ab30ff4e260
+      internalID: -1882279413
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u2014Pngtree\u2014kids toys big set cartoon_15551126_18"
+      rect:
+        serializedVersion: 2
+        x: 1194
+        y: 1018
+        width: 644
+        height: 876
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2704202f82e87644095f70f00246ed9b
+      internalID: -831257662
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u2014Pngtree\u2014kids toys big set cartoon_15551126_19"
+      rect:
+        serializedVersion: 2
+        x: 1918
+        y: 970
+        width: 435
+        height: 796
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 000c31b5d1c8d494a96efcd937e13651
+      internalID: -729632268
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u2014Pngtree\u2014kids toys big set cartoon_15551126_20"
+      rect:
+        serializedVersion: 2
+        x: 3214
+        y: 1210
+        width: 716
+        height: 696
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b3ac6c112a7bf774596d3c1679f6dba7
+      internalID: -282167893
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u2014Pngtree\u2014kids toys big set cartoon_15551126_21"
+      rect:
+        serializedVersion: 2
+        x: 168
+        y: 978
+        width: 902
+        height: 655
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d7c09ab52f9b4af40a4a7efb0d4d49fe
+      internalID: -115985005
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u2014Pngtree\u2014kids toys big set cartoon_15551126_22"
+      rect:
+        serializedVersion: 2
+        x: 1070
+        y: 1262
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c79c59cd7b3f2774c883f67c6a0edd4d
+      internalID: -225975247
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u2014Pngtree\u2014kids toys big set cartoon_15551126_23"
+      rect:
+        serializedVersion: 2
+        x: 166
+        y: 1222
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 79e23950739eefd4887130328a8c2318
+      internalID: 1722451004
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u2014Pngtree\u2014kids toys big set cartoon_15551126_24"
+      rect:
+        serializedVersion: 2
+        x: 1838
+        y: 1190
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7c7b000c130927f47a413a9b9b997ce4
+      internalID: -1660439432
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u2014Pngtree\u2014kids toys big set cartoon_15551126_25"
+      rect:
+        serializedVersion: 2
+        x: 1352
+        y: 1008
+        width: 8
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 38739367164e94542b7f7af0aff6d997
+      internalID: -2029107722
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u2014Pngtree\u2014kids toys big set cartoon_15551126_26"
+      rect:
+        serializedVersion: 2
+        x: 3254
+        y: 650
+        width: 740
+        height: 520
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a7a645f1c11726a488e6f5b4b2eb9435
+      internalID: -1408413331
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u2014Pngtree\u2014kids toys big set cartoon_15551126_27"
+      rect:
+        serializedVersion: 2
+        x: 154
+        y: 138
+        width: 1286
+        height: 836
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2c028d1579d5993449d374c6cd56af57
+      internalID: -2035468155
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u2014Pngtree\u2014kids toys big set cartoon_15551126_28"
+      rect:
+        serializedVersion: 2
+        x: 1462
+        y: 119
+        width: 1035
+        height: 818
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bcff283ffbe7d12478d187a7aba8b8db
+      internalID: -1952190223
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u2014Pngtree\u2014kids toys big set cartoon_15551126_29"
+      rect:
+        serializedVersion: 2
+        x: 2543
+        y: 178
+        width: 771
+        height: 636
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ac6b315e5fc457e4b963d49e0969edfa
+      internalID: -1161580928
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u2014Pngtree\u2014kids toys big set cartoon_15551126_30"
+      rect:
+        serializedVersion: 2
+        x: 3318
+        y: 114
+        width: 560
+        height: 484
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ccf1095b6834930418a22a436cfba582
+      internalID: 1438607409
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: dd8c7af2bbbbd784b84f56760e3a19f8
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":64.0,"y":64.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":0,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      "\u2014Pngtree\u2014kids toys big set cartoon_15551126_0": 570968319
+      "\u2014Pngtree\u2014kids toys big set cartoon_15551126_1": 1578349646
+      "\u2014Pngtree\u2014kids toys big set cartoon_15551126_10": -1127124969
+      "\u2014Pngtree\u2014kids toys big set cartoon_15551126_11": 1741162195
+      "\u2014Pngtree\u2014kids toys big set cartoon_15551126_12": 2021374758
+      "\u2014Pngtree\u2014kids toys big set cartoon_15551126_13": -1289018879
+      "\u2014Pngtree\u2014kids toys big set cartoon_15551126_14": 753750312
+      "\u2014Pngtree\u2014kids toys big set cartoon_15551126_15": 929819563
+      "\u2014Pngtree\u2014kids toys big set cartoon_15551126_16": 1052207221
+      "\u2014Pngtree\u2014kids toys big set cartoon_15551126_17": -1882279413
+      "\u2014Pngtree\u2014kids toys big set cartoon_15551126_18": -831257662
+      "\u2014Pngtree\u2014kids toys big set cartoon_15551126_19": -729632268
+      "\u2014Pngtree\u2014kids toys big set cartoon_15551126_2": -1338239882
+      "\u2014Pngtree\u2014kids toys big set cartoon_15551126_20": -282167893
+      "\u2014Pngtree\u2014kids toys big set cartoon_15551126_21": -115985005
+      "\u2014Pngtree\u2014kids toys big set cartoon_15551126_22": -225975247
+      "\u2014Pngtree\u2014kids toys big set cartoon_15551126_23": 1722451004
+      "\u2014Pngtree\u2014kids toys big set cartoon_15551126_24": -1660439432
+      "\u2014Pngtree\u2014kids toys big set cartoon_15551126_25": -2029107722
+      "\u2014Pngtree\u2014kids toys big set cartoon_15551126_26": -1408413331
+      "\u2014Pngtree\u2014kids toys big set cartoon_15551126_27": -2035468155
+      "\u2014Pngtree\u2014kids toys big set cartoon_15551126_28": -1952190223
+      "\u2014Pngtree\u2014kids toys big set cartoon_15551126_29": -1161580928
+      "\u2014Pngtree\u2014kids toys big set cartoon_15551126_3": 584319989
+      "\u2014Pngtree\u2014kids toys big set cartoon_15551126_30": 1438607409
+      "\u2014Pngtree\u2014kids toys big set cartoon_15551126_4": 2098039888
+      "\u2014Pngtree\u2014kids toys big set cartoon_15551126_5": 171251690
+      "\u2014Pngtree\u2014kids toys big set cartoon_15551126_6": 912176640
+      "\u2014Pngtree\u2014kids toys big set cartoon_15551126_7": 2046827649
+      "\u2014Pngtree\u2014kids toys big set cartoon_15551126_8": -876131412
+      "\u2014Pngtree\u2014kids toys big set cartoon_15551126_9": 1533581613
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

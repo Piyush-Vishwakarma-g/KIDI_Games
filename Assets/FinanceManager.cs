@@ -167,7 +167,19 @@ public class FinanceManager : MonoBehaviour
                     continue;
                 }
 
-                if (selectedItemsSpriteAry[index] == null || selectedItemsSpriteAry[index].sprite == null)
+                if (selectedItemsSpriteAry == null || index >= selectedItemsSpriteAry.Length)
+                {
+                    Debug.LogError($"Source sprite reference at index {index} is not assigned.", this);
+                    fourSelectedItemImages[i].enabled = false;
+                    if (lastSelectedItemImages[i] != null)
+                    {
+                        lastSelectedItemImages[i].enabled = false;
+                    }
+                    continue;
+                }
+
+                Image sourceSprite = selectedItemsSpriteAry[index];
+                if (sourceSprite == null || sourceSprite.sprite == null)
                 {
                     Debug.LogError($"Source sprite for selected item at index {index} is not assigned.", this);
                     fourSelectedItemImages[i].enabled = false;
@@ -178,11 +190,11 @@ public class FinanceManager : MonoBehaviour
                     continue;
                 }
 
-                fourSelectedItemImages[i].sprite = selectedItemsSpriteAry[index].sprite;
+                fourSelectedItemImages[i].sprite = sourceSprite.sprite;
                 fourSelectedItemImages[i].enabled = true;
                 if (lastSelectedItemImages[i] != null)
                 {
-                    lastSelectedItemImages[i].sprite = selectedItemsSpriteAry[index].sprite;
+                    lastSelectedItemImages[i].sprite = sourceSprite.sprite;
                     lastSelectedItemImages[i].enabled = true;
                 }
             }
@@ -223,7 +235,7 @@ public class FinanceManager : MonoBehaviour
             // StartCoroutine(SpeakTotalAfterDelay());
             if (secondPanel.activeInHierarchy)
             {
-                mobileTTS.SpeakTxt("The  total  is " + totalPriceText.text + ",  can  you  pay  the  cashier?");
+                mobileTTS.SpeakTxt("The  total  is " + totalPriceText.text +" "+currencySymbolText+",  can  you  pay  the  cashier?");
             }
         }
     }
@@ -280,7 +292,19 @@ public class FinanceManager : MonoBehaviour
                     continue;
                 }
 
-                if (selectedItemsSpriteAry[index] == null || selectedItemsSpriteAry[index].sprite == null)
+                if (selectedItemsSpriteAry == null || index >= selectedItemsSpriteAry.Length)
+                {
+                    Debug.LogError($"Source sprite reference at index {index} is not assigned.", this);
+                    fourSelectedItemImages[i].enabled = false;
+                    if (lastSelectedItemImages[i] != null)
+                    {
+                        lastSelectedItemImages[i].enabled = false;
+                    }
+                    continue;
+                }
+
+                Image sourceSprite = selectedItemsSpriteAry[index];
+                if (sourceSprite == null || sourceSprite.sprite == null)
                 {
                     Debug.LogError($"Source sprite for selected item at index {index} is not assigned.", this);
                     fourSelectedItemImages[i].enabled = false;
@@ -291,11 +315,11 @@ public class FinanceManager : MonoBehaviour
                     continue;
                 }
 
-                fourSelectedItemImages[i].sprite = selectedItemsSpriteAry[index].sprite;
+                fourSelectedItemImages[i].sprite = sourceSprite.sprite;
                 fourSelectedItemImages[i].enabled = true;
                 if (lastSelectedItemImages[i] != null)
                 {
-                    lastSelectedItemImages[i].sprite = selectedItemsSpriteAry[index].sprite;
+                    lastSelectedItemImages[i].sprite = sourceSprite.sprite;
                     lastSelectedItemImages[i].enabled = true;
                 }
             }
@@ -336,7 +360,7 @@ public class FinanceManager : MonoBehaviour
             // StartCoroutine(SpeakTotalAfterDelay());
             if (secondPanel.activeInHierarchy)
             {
-                mobileTTS.SpeakTxt("The  total  is " + totalPriceText.text + ",  can  you  pay  the  cashier?");
+                mobileTTS.SpeakTxt("The  total  is " + totalPriceText.text +" "+currencySymbolText+ ",  can  you  pay  the  cashier?");
             }
         }
     }
