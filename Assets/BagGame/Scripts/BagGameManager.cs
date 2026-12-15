@@ -44,9 +44,19 @@ public class BagGameManager : MonoBehaviour
     public GameObject tryAgainJob;
     public GameObject levelUp;
     [HideInInspector] public bool isDraggingUI;
+    private int correctAnswers;
+    private int wrongAnswers;
+    private float sessionStartTime;
+
+    private const int BagLevelCount = 2;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     public void Start()
     {
+        correctAnswers = 0;
+        wrongAnswers = 0;
+        sessionStartTime = Time.realtimeSinceStartup;
+
         // FIX 1: Proper Button OnClick listener assignment
         if (backBtn != null)
         {
@@ -177,6 +187,61 @@ public class BagGameManager : MonoBehaviour
         EndUiDrag();
         if (greatJob != null) greatJob.SetActive(false);
         if (tryAgainJob != null) tryAgainJob.SetActive(false);
+    }
+
+    public void RecordAttempt(bool isCorrect)
+    {
+        if (isCorrect)
+        {
+            correctAnswers++;
+        }
+        else
+        {
+            wrongAnswers++;
+        }
+    }
+
+    public GameManager.GameSessionMetrics GetSessionMetrics()
+    {
+        int totalQuestions = GetTotalQuestions();
+        int completedAnswers = Mathf.Clamp(correctAnswers, 0, totalQuestions);
+        int progressPercentage = totalQuestions > 0
+            ? Mathf.RoundToInt(completedAnswers * 100f / totalQuestions)
+            : 0;
+
+        int currentLevel = 1;
+        if (BagLevelData.instance != null)
+        {
+            currentLevel = Mathf.Max(1, BagLevelData.instance.levelIndex);
+        }
+        currentLevel = Mathf.Clamp(currentLevel, 1, BagLevelCount);
+
+        return new GameManager.GameSessionMetrics
+        {
+            correctAnswers = completedAnswers,
+            wrongAnswers = wrongAnswers,
+            attempts = correctAnswers + wrongAnswers,
+            score = progressPercentage,
+            totalQuestions = totalQuestions,
+            progressPercentage = progressPercentage,
+            level = currentLevel,
+            durationSeconds = Mathf.Max(0, Mathf.FloorToInt(Time.realtimeSinceStartup - sessionStartTime)),
+            lastCheckpoint = completedAnswers,
+            isCompleted = IsGameCompleted()
+        };
+    }
+
+    private int GetTotalQuestions()
+    {
+        return targetName != null
+            ? targetName.Length * BagLevelCount
+            : 0;
+    }
+
+    public bool IsGameCompleted()
+    {
+        return BagLevelData.instance != null &&
+               BagLevelData.instance.levelIndex > BagLevelCount;
     }
 
     public void EndUiDrag()

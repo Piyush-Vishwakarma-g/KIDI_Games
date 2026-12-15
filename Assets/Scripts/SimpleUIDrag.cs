@@ -67,9 +67,15 @@ public class SimpleUIDrag : MonoBehaviour, IBeginDragHandler, IDragHandler, IEnd
         }
 
         if (droppedOnCorrectSlot)
+        {
+            GameManager.instance.RecordAttempt(true);
             gameObject.SetActive(false);
+        }
         else
+        {
+            GameManager.instance.RecordAttempt(false);
             rectTransform.anchoredPosition = startPosition;
+        }
     }
 
     

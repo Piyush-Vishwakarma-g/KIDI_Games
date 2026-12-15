@@ -56,6 +56,7 @@
     <Compile Include="Assets\Editor\ChemistryLabSceneBuilder.cs" />
     <Compile Include="Assets\Editor\CreateDottedTexture.cs" />
     <Compile Include="Assets\Editor\WhiteFoamVFXGenerator.cs" />
+    <Compile Include="Assets\Editor\FinanceManagerEditor.cs" />
     <Compile Include="Assets\Editor\AutomaticSceneGenerator.cs" />
     <Compile Include="Assets\Ash Assets\Control Rig\Editor\ControlRigBuilder.cs" />
   </ItemGroup>

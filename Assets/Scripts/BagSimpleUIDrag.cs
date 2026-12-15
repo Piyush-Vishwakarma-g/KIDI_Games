@@ -67,9 +67,15 @@ public class BagSimpleUIDrag : MonoBehaviour, IBeginDragHandler, IDragHandler, I
         }
 
         if (droppedOnCorrectSlot)
+        {
+            BagGameManager.instance.RecordAttempt(true);
             gameObject.SetActive(false);
+        }
         else
+        {
+            BagGameManager.instance.RecordAttempt(false);
             rectTransform.anchoredPosition = startPosition;
+        }
     }
 
     private void PrepareDropColliders()

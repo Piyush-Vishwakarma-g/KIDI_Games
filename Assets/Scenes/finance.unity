@@ -60687,25 +60687,6 @@ MonoBehaviour:
   - 10.00
   - 20.00
   - 80.00
-  selectedItemsSpriteAry:
-  - {fileID: 1789615505}
-  - {fileID: 614795965}
-  - {fileID: 519758749}
-  - {fileID: 647142670}
-  - {fileID: 1862563265}
-  - {fileID: 1335841754}
-  - {fileID: 1969530651}
-  - {fileID: 505655840}
-  - {fileID: 493658066}
-  - {fileID: 641500084}
-  - {fileID: 85290256}
-  - {fileID: 1354115154}
-  - {fileID: 1911166088}
-  - {fileID: 1986305370}
-  - {fileID: 1019648779}
-  - {fileID: 794046434}
-  - {fileID: 1903574378}
-  - {fileID: 1080222140}
   lastSpeakingText: {fileID: 440589173}
   lastSlider: {fileID: 213542137}
   lastSliderText: {fileID: 1161057812}

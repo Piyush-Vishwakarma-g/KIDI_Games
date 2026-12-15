@@ -40,6 +40,7 @@ public class FinanceManager : MonoBehaviour
     public GameObject[] selectedItemsAry;
     public String[] selectedItemsNameAry;
     public String[] selectedItemsPriceAry;
+    [System.NonSerialized]
     public Image[] selectedItemsSpriteAry;
 
     public TMP_Text lastSpeakingText;
@@ -56,6 +57,7 @@ public class FinanceManager : MonoBehaviour
 
     public void Start()
     {
+        SyncSelectedItemSprites();
         changePannel.SetActive(false);
         greatJobPanel.SetActive(false);
         if (OnConteinueBtn != null)
@@ -64,6 +66,32 @@ public class FinanceManager : MonoBehaviour
         }
         AllCurrencyFocusOff();
         //thirdPannelCurrencySymbol[currentCurrencyIndex].SetActive(true);
+    }
+
+    public void SyncSelectedItemSprites()
+    {
+        if (selectedItemsAry == null)
+        {
+            Debug.LogError("Selected item GameObjects are not assigned.", this);
+            selectedItemsSpriteAry = null;
+            return;
+        }
+
+        selectedItemsSpriteAry = new Image[selectedItemsAry.Length];
+        for (int i = 0; i < selectedItemsAry.Length; i++)
+        {
+            if (selectedItemsAry[i] == null)
+            {
+                Debug.LogError($"Selected item GameObject at index {i} is not assigned.", this);
+                continue;
+            }
+
+            selectedItemsSpriteAry[i] = selectedItemsAry[i].GetComponent<Image>();
+            if (selectedItemsSpriteAry[i] == null)
+            {
+                Debug.LogError($"Selected item GameObject at index {i} has no Image component.", this);
+            }
+        }
     }
 
     public void AllCurrencyFocusOff()

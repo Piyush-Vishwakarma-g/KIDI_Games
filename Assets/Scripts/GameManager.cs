@@ -40,8 +40,25 @@ public class GameManager : MonoBehaviour
     public GameObject tryAgainJob;
     public GameObject levelUp;
     [HideInInspector] public bool isDraggingUI;
-    
-    
+
+    private int correctAnswers;
+    private int wrongAnswers;
+    private float sessionStartTime;
+
+    public struct GameSessionMetrics
+    {
+        public int correctAnswers;
+        public int wrongAnswers;
+        public int attempts;
+        public int score;
+        public int totalQuestions;
+        public int progressPercentage;
+        public int level;
+        public int durationSeconds;
+        public int lastCheckpoint;
+        public bool isCompleted;
+    }
+
     private void Awake()
     {
 
@@ -63,6 +80,9 @@ public class GameManager : MonoBehaviour
     }
     public void Start()
     {
+        correctAnswers = 0;
+        wrongAnswers = 0;
+        sessionStartTime = Time.realtimeSinceStartup;
         DisableAllLevelCubeObjects();
         // FIX 1: Proper Button OnClick listener assignment
         if (backBtn != null)
@@ -70,6 +90,7 @@ public class GameManager : MonoBehaviour
             backBtn.onClick.RemoveAllListeners();
             backBtn.onClick.AddListener(OnBackButtonClicked);
         }
+
         SetTargetName();
         mainMeneu.SetActive(true);
         if (LevelData.instance != null && levelText != null)
@@ -85,6 +106,70 @@ public class GameManager : MonoBehaviour
         ActivateCurrentLevelCube();
 
     }
+
+    public void RecordAttempt(bool isCorrect)
+    {
+        if (isCorrect)
+        {
+            correctAnswers++;
+        }
+        else
+        {
+            wrongAnswers++;
+        }
+    }
+
+    public GameSessionMetrics GetSessionMetrics()
+    {
+        int totalQuestions = GetTotalQuestions();
+        int completedAnswers = Mathf.Clamp(correctAnswers, 0, totalQuestions);
+        int progressPercentage = totalQuestions > 0
+            ? Mathf.RoundToInt(completedAnswers * 100f / totalQuestions)
+            : 0;
+
+        int currentLevel = 1;
+        if (LevelData.instance != null)
+        {
+            currentLevel = Mathf.Max(1, LevelData.instance.levelIndex);
+        }
+
+        if (levelCubeObj != null && levelCubeObj.Length > 0)
+        {
+            currentLevel = Mathf.Clamp(currentLevel, 1, levelCubeObj.Length);
+        }
+
+        return new GameSessionMetrics
+        {
+            correctAnswers = completedAnswers,
+            wrongAnswers = wrongAnswers,
+            attempts = correctAnswers + wrongAnswers,
+            score = progressPercentage,
+            totalQuestions = totalQuestions,
+            progressPercentage = progressPercentage,
+            level = currentLevel,
+            durationSeconds = Mathf.Max(0, Mathf.FloorToInt(Time.realtimeSinceStartup - sessionStartTime)),
+            lastCheckpoint = completedAnswers,
+            isCompleted = IsGameCompleted()
+        };
+    }
+
+    private int GetTotalQuestions()
+    {
+        if (targetName == null || levelCubeObj == null)
+        {
+            return 0;
+        }
+
+        return targetName.Length * levelCubeObj.Length;
+    }
+
+    public bool IsGameCompleted()
+    {
+        return LevelData.instance != null &&
+               levelCubeObj != null &&
+               LevelData.instance.levelIndex > levelCubeObj.Length;
+    }
+
     public void DisableAllLevelCubeObjects()
     {
         if (levelCubeObj != null)
@@ -196,6 +281,8 @@ public class GameManager : MonoBehaviour
 
     public void LoadGameLevel(int val)
     {
+        SceneManagerScript.ClearSavedGameSessionExitPayload();
+
         LevelData.instance.levelIndex = val;
         SetTargetName();
 
