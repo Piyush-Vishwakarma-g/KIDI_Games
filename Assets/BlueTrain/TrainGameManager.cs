@@ -8,6 +8,7 @@ public class TrainGameManager : MonoBehaviour
 {
     public static TrainGameManager instance;
     public Button backBtn;
+    public Button levelBackBtn;
      [SerializeField] public AudioSource audioSource;
     [SerializeField] public AudioClip BravoSound;
     [SerializeField] public AudioClip greatSound;
@@ -62,14 +63,30 @@ public class TrainGameManager : MonoBehaviour
     public GameObject tryAgainJob;
     public GameObject levelUp;
     [HideInInspector] public bool isDraggingUI;
+    private int correctAnswers;
+    private int wrongAnswers;
+    private int levelCorrectAnswers;
+    private int levelWrongAnswers;
+    private bool levelProgressDirty;
+    private float sessionStartTime;
+    private const int TrainLevelCount = 5;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     public void Start()
     {
+        correctAnswers = 0;
+        wrongAnswers = 0;
+        ResetLevelProgress();
+        sessionStartTime = Time.realtimeSinceStartup;
         // FIX 1: Proper Button OnClick listener assignment
         if (backBtn != null)
         {
             backBtn.onClick.RemoveAllListeners();
             backBtn.onClick.AddListener(OnBackButtonClicked);
+        }
+        if (levelBackBtn != null)
+        {
+            levelBackBtn.onClick.AddListener(OnLevelBackButtonClicked);
         }
         SetTargetName();
 
@@ -84,6 +101,108 @@ public class TrainGameManager : MonoBehaviour
             SetTrainEngineForLevel(TrainLevelData.instance.levelIndex);
         }
     }
+
+    public void RecordAttempt(bool isCorrect)
+    {
+        if (isCorrect)
+        {
+            correctAnswers++;
+            levelCorrectAnswers++;
+        }
+        else
+        {
+            wrongAnswers++;
+            levelWrongAnswers++;
+        }
+        levelProgressDirty = true;
+    }
+
+    public void ResetLevelProgress()
+    {
+        levelCorrectAnswers = 0;
+        levelWrongAnswers = 0;
+        levelProgressDirty = false;
+    }
+
+    public void SaveCurrentLevelResult()
+    {
+        if (TrainLevelData.instance == null)
+        {
+            Debug.LogWarning("[TrainGameManager] Cannot save level result because TrainLevelData.instance is null.");
+            return;
+        }
+
+        int level = Mathf.Clamp(TrainLevelData.instance.levelIndex, 1, TrainLevelCount);
+        int score = GetCurrentLevelScore();
+        if (SceneManagerScript.Instance != null)
+        {
+            SceneManagerScript.Instance.SaveTrainLevelResult(
+                level,
+                score,
+                levelCorrectAnswers,
+                levelWrongAnswers,
+                levelCorrectAnswers + levelWrongAnswers);
+            levelProgressDirty = false;
+            Debug.Log($"[TrainGameManager] Saved Train level {level}: score={score}, correct={levelCorrectAnswers}, wrong={levelWrongAnswers}, attempts={levelCorrectAnswers + levelWrongAnswers}");
+        }
+        else
+        {
+            Debug.LogWarning("[TrainGameManager] Cannot save level result because SceneManagerScript instance is null.");
+        }
+    }
+
+    public int GetCurrentLevelScore()
+    {
+        int questionCount = targetName != null ? targetName.Length : 0;
+        return questionCount > 0
+            ? Mathf.Clamp(Mathf.RoundToInt(levelCorrectAnswers * 20f / questionCount), 0, 20)
+            : 0;
+    }
+
+    public void GetCurrentLevelMetrics(out int currentCorrectAnswers, out int currentWrongAnswers, out int attempts)
+    {
+        currentCorrectAnswers = levelCorrectAnswers;
+        currentWrongAnswers = levelWrongAnswers;
+        attempts = levelCorrectAnswers + levelWrongAnswers;
+    }
+
+    public bool IsLevelProgressDirty()
+    {
+        return levelProgressDirty;
+    }
+
+    public GameManager.GameSessionMetrics GetSessionMetrics()
+    {
+        int totalQuestions = targetName != null ? targetName.Length * TrainLevelCount : 0;
+        int completedAnswers = Mathf.Clamp(correctAnswers, 0, totalQuestions);
+        int progressPercentage = totalQuestions > 0
+            ? Mathf.RoundToInt(completedAnswers * 100f / totalQuestions)
+            : 0;
+        int currentLevel = TrainLevelData.instance != null
+            ? Mathf.Clamp(TrainLevelData.instance.levelIndex, 1, TrainLevelCount)
+            : 1;
+
+        return new GameManager.GameSessionMetrics
+        {
+            correctAnswers = completedAnswers,
+            wrongAnswers = wrongAnswers,
+            attempts = correctAnswers + wrongAnswers,
+            score = progressPercentage,
+            totalQuestions = totalQuestions,
+            progressPercentage = progressPercentage,
+            level = currentLevel,
+            durationSeconds = Mathf.Max(0, Mathf.FloorToInt(Time.realtimeSinceStartup - sessionStartTime)),
+            lastCheckpoint = completedAnswers,
+            isCompleted = TrainLevelData.instance != null && TrainLevelData.instance.levelIndex > TrainLevelCount
+        };
+    }
+
+    private void OnLevelBackButtonClicked()
+    {
+        SaveCurrentLevelResult();
+        Debug.Log("[TrainGameManager] levelBackBtn clicked - current Train level data saved.");
+    }
+
     public void PlaySuccessAudio()
     {
         if (audioSource != null && BravoSound != null)
@@ -321,13 +440,15 @@ public class TrainGameManager : MonoBehaviour
     }
     private void OnBackButtonClicked()
     {
+        SaveCurrentLevelResult();
+        Debug.Log("[TrainGameManager] backBtn clicked - Train level data saved and native payload requested.");
         if (SceneManagerScript.Instance != null)
         {
             SceneManagerScript.Instance.BackToReactNative();
         }
         else
         {
-            Debug.LogWarning("[GameManager] SceneManagerScript instance not found.");
+            Debug.LogWarning("[TrainGameManager] SceneManagerScript instance not found.");
         }
     }
     public void OnBackGameButtonClicked()

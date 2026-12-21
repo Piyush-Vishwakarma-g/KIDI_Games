@@ -8,6 +8,7 @@ using TMPro;
 
 public class FinanceManager : MonoBehaviour
 {
+    public static FinanceManager Instance { get; private set; }
     public GameObject currenyPannel;
     public GameObject[] currencyFocus;
     public TMP_Text[] currencySymbols;
@@ -40,7 +41,6 @@ public class FinanceManager : MonoBehaviour
     public GameObject[] selectedItemsAry;
     public String[] selectedItemsNameAry;
     public String[] selectedItemsPriceAry;
-    [System.NonSerialized]
     public Image[] selectedItemsSpriteAry;
 
     public TMP_Text lastSpeakingText;
@@ -54,9 +54,24 @@ public class FinanceManager : MonoBehaviour
 
     public MobileTTS mobileTTS;
     private int totalTenderedCents;
+    private int levelCorrectAnswers;
+    private int levelWrongAnswers;
+    private bool levelCompleted;
+    private bool levelProgressDirty;
+    private float sessionStartTime;
+
+    private void Awake()
+    {
+        Instance = this;
+    }
 
     public void Start()
     {
+        levelCorrectAnswers = 0;
+        levelWrongAnswers = 0;
+        levelCompleted = false;
+        levelProgressDirty = false;
+        sessionStartTime = Time.realtimeSinceStartup;
         SyncSelectedItemSprites();
         changePannel.SetActive(false);
         greatJobPanel.SetActive(false);
@@ -77,7 +92,11 @@ public class FinanceManager : MonoBehaviour
             return;
         }
 
-        selectedItemsSpriteAry = new Image[selectedItemsAry.Length];
+        if (selectedItemsSpriteAry == null || selectedItemsSpriteAry.Length != selectedItemsAry.Length)
+        {
+            selectedItemsSpriteAry = new Image[selectedItemsAry.Length];
+        }
+
         for (int i = 0; i < selectedItemsAry.Length; i++)
         {
             if (selectedItemsAry[i] == null)
@@ -86,7 +105,17 @@ public class FinanceManager : MonoBehaviour
                 continue;
             }
 
+            if (selectedItemsSpriteAry[i] != null)
+            {
+                continue;
+            }
+
             selectedItemsSpriteAry[i] = selectedItemsAry[i].GetComponent<Image>();
+            if (selectedItemsSpriteAry[i] == null)
+            {
+                selectedItemsSpriteAry[i] = selectedItemsAry[i].GetComponentInChildren<Image>(true);
+            }
+
             if (selectedItemsSpriteAry[i] == null)
             {
                 Debug.LogError($"Selected item GameObject at index {i} has no Image component.", this);
@@ -395,8 +424,69 @@ public class FinanceManager : MonoBehaviour
 
     public void  OnBackBtnClick()
     {
+       SaveCurrentLevelResult();
        SceneManager.LoadScene("Finance");
 
+    }
+
+    public int GetCurrentLevelScore()
+    {
+        return levelCompleted ? 25 : 0;
+    }
+
+    public void SaveCurrentLevelResult()
+    {
+        if (SceneManagerScript.Instance != null)
+        {
+            SceneManagerScript.Instance.SaveFinanceLevelResult(
+                1,
+                GetCurrentLevelScore(),
+                levelCorrectAnswers,
+                levelWrongAnswers,
+                levelCorrectAnswers + levelWrongAnswers);
+            levelProgressDirty = false;
+            Debug.Log($"[FinanceManager] Saved Finance level 1: score={GetCurrentLevelScore()}, correct={levelCorrectAnswers}, wrong={levelWrongAnswers}");
+        }
+    }
+
+    public void GetCurrentLevelMetrics(out int correctAnswers, out int wrongAnswers, out int attempts)
+    {
+        correctAnswers = levelCorrectAnswers;
+        wrongAnswers = levelWrongAnswers;
+        attempts = levelCorrectAnswers + levelWrongAnswers;
+    }
+
+    public bool IsLevelProgressDirty()
+    {
+        return levelProgressDirty;
+    }
+
+    public GameManager.GameSessionMetrics GetSessionMetrics()
+    {
+        int progress = levelCompleted ? 100 : 0;
+        return new GameManager.GameSessionMetrics
+        {
+            correctAnswers = levelCorrectAnswers,
+            wrongAnswers = levelWrongAnswers,
+            attempts = levelCorrectAnswers + levelWrongAnswers,
+            score = progress,
+            totalQuestions = 1,
+            progressPercentage = progress,
+            level = 1,
+            durationSeconds = Mathf.Max(0, Mathf.FloorToInt(Time.realtimeSinceStartup - sessionStartTime)),
+            lastCheckpoint = levelCorrectAnswers,
+            isCompleted = levelCompleted
+        };
+    }
+
+    public void OnBackToNativeClicked()
+    {
+        SaveCurrentLevelResult();
+        Debug.Log("[FinanceManager] Back to native clicked - Finance data saved.");
+        if (SceneManagerScript.Instance != null)
+        {
+            SceneManagerScript.Instance.BackToReactNative();
+        }
     }
 
     private float CalculateTotalPrice()
@@ -439,6 +529,10 @@ public class FinanceManager : MonoBehaviour
         if (totalTenderedCents >= payoutCents)
         {
             lastSlider.fillRect.GetComponent<Image>().color = Color.green;
+            levelCompleted = true;
+            levelCorrectAnswers = 1;
+            levelProgressDirty = true;
+            SaveCurrentLevelResult();
             //greatJobPanel.SetActive(true);
             StartCoroutine(ShowGreatJobPanelAfterDelay());
 

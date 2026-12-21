@@ -2221,6 +2221,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BagGameManager
   backBtn: {fileID: 1913990955}
+  levelUPBackBtn: {fileID: 1943823307}
   audioSource: {fileID: 357117871}
   BravoSound: {fileID: 8300000, guid: c7a3fd6e69c7e19438938ba23518a250, type: 3}
   greatSound: {fileID: 8300000, guid: 40205addbb5f15d48bfc2a7652e63fa2, type: 3}
@@ -6244,7 +6245,7 @@ GameObject:
   - component: {fileID: 1943823308}
   - component: {fileID: 1943823307}
   m_Layer: 5
-  m_Name: Button (1)
+  m_Name: levelbackButton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

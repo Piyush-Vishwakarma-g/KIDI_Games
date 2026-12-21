@@ -30,13 +30,13 @@ public class GreatJobManager : MonoBehaviour
         else
         {
             gameObject.SetActive(false);
-            if (GameManager.instance.levelUp != null)
+            if (GameManager.instance != null)
             {
-                if (SceneManagerScript.Instance != null)
+                GameManager.instance.SaveCurrentLevelResult();
+                if (GameManager.instance.levelUp != null)
                 {
-                    SceneManagerScript.Instance.SaveGameSessionExitPayload("level_up");
+                    GameManager.instance.levelUp.SetActive(true);
                 }
-                GameManager.instance.levelUp.SetActive(true);
             }
         }
 

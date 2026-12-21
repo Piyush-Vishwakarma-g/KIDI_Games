@@ -29,6 +29,15 @@ public class AvatarGameManager : MonoBehaviour
 
 public Button maleBtn;
 public Button femaleBtn;
+
+    private int correctAnswers;
+    private int wrongAnswers;
+    private int levelCorrectAnswers;
+    private int levelWrongAnswers;
+    private bool levelProgressDirty;
+    private bool levelCompleted;
+    private float sessionStartTime;
+    private const int AvatarLevelCount = 1;
     
 
     public GameObject targetEmotionObj;
@@ -95,6 +104,100 @@ public Button femaleBtn;
         // }
     }
 
+    private void Start()
+    {
+        correctAnswers = 0;
+        wrongAnswers = 0;
+        levelCorrectAnswers = 0;
+        levelWrongAnswers = 0;
+        levelProgressDirty = false;
+        levelCompleted = false;
+        sessionStartTime = Time.realtimeSinceStartup;
+    }
+
+    public void RecordAttempt(bool isCorrect)
+    {
+        if (isCorrect)
+        {
+            correctAnswers++;
+            levelCorrectAnswers = 1;
+            levelCompleted = true;
+        }
+        else
+        {
+            wrongAnswers++;
+            levelWrongAnswers++;
+        }
+        levelProgressDirty = true;
+    }
+
+    public void SaveCurrentLevelResult()
+    {
+        if (SceneManagerScript.Instance != null)
+        {
+            SceneManagerScript.Instance.SaveAvatarLevelResult(
+                1,
+                GetCurrentLevelScore(),
+                levelCorrectAnswers,
+                levelWrongAnswers,
+                levelCorrectAnswers + levelWrongAnswers);
+            levelProgressDirty = false;
+            Debug.Log($"[AvatarGameManager] Saved Avatar level 1: score={GetCurrentLevelScore()}, correct={levelCorrectAnswers}, wrong={levelWrongAnswers}, attempts={levelCorrectAnswers + levelWrongAnswers}");
+        }
+        else
+        {
+            Debug.LogWarning("[AvatarGameManager] Cannot save level result because SceneManagerScript instance is null.");
+        }
+    }
+
+    public int GetCurrentLevelScore()
+    {
+        return levelCompleted ? 25 : 0;
+    }
+
+    public void GetCurrentLevelMetrics(out int currentCorrectAnswers, out int currentWrongAnswers, out int attempts)
+    {
+        currentCorrectAnswers = levelCorrectAnswers;
+        currentWrongAnswers = levelWrongAnswers;
+        attempts = levelCorrectAnswers + levelWrongAnswers;
+    }
+
+    public bool IsLevelProgressDirty()
+    {
+        return levelProgressDirty;
+    }
+
+    public GameManager.GameSessionMetrics GetSessionMetrics()
+    {
+        int progressPercentage = levelCompleted ? 100 : 0;
+        return new GameManager.GameSessionMetrics
+        {
+            correctAnswers = levelCorrectAnswers,
+            wrongAnswers = levelWrongAnswers,
+            attempts = levelCorrectAnswers + levelWrongAnswers,
+            score = progressPercentage,
+            totalQuestions = AvatarLevelCount,
+            progressPercentage = progressPercentage,
+            level = 1,
+            durationSeconds = Mathf.Max(0, Mathf.FloorToInt(Time.realtimeSinceStartup - sessionStartTime)),
+            lastCheckpoint = levelCorrectAnswers,
+            isCompleted = levelCompleted
+        };
+    }
+
+    public void OnBackToNativeClicked()
+    {
+        Debug.Log($"[AvatarGameManager] Back to native clicked - calculating saved/live Avatar data: completed={levelCompleted}, score={GetCurrentLevelScore()}, correct={levelCorrectAnswers}, wrong={levelWrongAnswers}, attempts={levelCorrectAnswers + levelWrongAnswers}");
+        if (SceneManagerScript.Instance != null)
+        {
+            SceneManagerScript.Instance.BackToReactNative();
+        }
+        else
+        {
+            Debug.LogWarning("[AvatarGameManager] SceneManagerScript instance not found.");
+        }
+    }
+
     // =========================
     // SEX / BOY-GIRL
     // =========================
@@ -130,6 +233,8 @@ public Button femaleBtn;
     // =========================
     public void OnBackButtonClick()
     {
+        Debug.Log("[AvatarGameManager] OnBackButtonClick - saving Avatar level 1 data.");
+        SaveCurrentLevelResult();
         SceneManager.LoadScene("AvatarGame");
     }
 
@@ -441,6 +546,8 @@ public Button femaleBtn;
 
         if (showResult)
         {
+            RecordAttempt(true);
+            SaveCurrentLevelResult();
             if (!isGreatAudioPlayed)
             {
                 isGreatAudioPlayed = true;
@@ -453,6 +560,7 @@ public Button femaleBtn;
         }
         else
         {
+            RecordAttempt(false);
             greatJobObj.SetActive(false);
             tryJobObj.SetActive(true);
             Debug.Log("Koyi ek ya zyada category me active child missing hai!");

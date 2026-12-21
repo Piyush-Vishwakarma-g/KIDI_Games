@@ -13,6 +13,20 @@ public class LevelUpManager : MonoBehaviour
         //{
            LevelData.instance.levelIndex+=1;
         //}
+
+        if (GameManager.instance != null)
+        {
+            GameManager.instance.ResetLevelProgress();
+        }
+
+        if (SceneManagerScript.Instance != null)
+        {
+            SceneManagerScript.Instance.SaveGameSessionExitPayload("level_up");
+        }
+        else
+        {
+            Debug.LogWarning("[LevelUpManager] SceneManagerScript instance not found. Game session payload was not saved.");
+        }
         
         GameManager.instance.PlaySuccessAudio();
         if (disableCoroutine != null)

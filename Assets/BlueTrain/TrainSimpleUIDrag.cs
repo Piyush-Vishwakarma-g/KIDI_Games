@@ -49,6 +49,7 @@ public class TrainSimpleUIDrag : MonoBehaviour, IBeginDragHandler, IDragHandler,
                 {
                     UnityEngine.Debug.Log("EndDrag: Successfully dropped on target slot!" + transform.name + "--target name----" + TrainGameManager.instance.targetTag);
                     droppedOnCorrectSlot = true;
+                    TrainGameManager.instance.RecordAttempt(true);
 
                     if (hit.collider.transform.childCount > 0)
                         hit.collider.transform.GetChild(0).gameObject.SetActive(true);
@@ -59,6 +60,7 @@ public class TrainSimpleUIDrag : MonoBehaviour, IBeginDragHandler, IDragHandler,
                 else
                 {
                     UnityEngine.Debug.Log("EndDrag: Dropped on wrong slot: " + hit.collider.name);
+                    TrainGameManager.instance.RecordAttempt(false);
                     if (TrainGameManager.instance.greatJob != null) TrainGameManager.instance.greatJob.SetActive(false);
                     if (TrainGameManager.instance.tryAgainJob != null) TrainGameManager.instance.tryAgainJob.SetActive(true);
                 }

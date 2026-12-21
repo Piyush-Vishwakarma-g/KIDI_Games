@@ -8,6 +8,7 @@ public class GameManager : MonoBehaviour
 {
     public static GameManager instance;
     public Button backBtn;
+    public Button levBackBtn;
     public GameObject[] levelCubeObj;
     public GameObject mainMeneu;
     public GameObject levelOneUI;
@@ -43,6 +44,9 @@ public class GameManager : MonoBehaviour
 
     private int correctAnswers;
     private int wrongAnswers;
+    private int levelCorrectAnswers;
+    private int levelWrongAnswers;
+    private bool levelProgressDirty;
     private float sessionStartTime;
 
     public struct GameSessionMetrics
@@ -80,8 +84,10 @@ public class GameManager : MonoBehaviour
     }
     public void Start()
     {
+        SceneManagerScript.ClearSavedGameSessionExitPayload();
         correctAnswers = 0;
         wrongAnswers = 0;
+        ResetLevelProgress();
         sessionStartTime = Time.realtimeSinceStartup;
         DisableAllLevelCubeObjects();
         // FIX 1: Proper Button OnClick listener assignment
@@ -89,6 +95,11 @@ public class GameManager : MonoBehaviour
         {
             backBtn.onClick.RemoveAllListeners();
             backBtn.onClick.AddListener(OnBackButtonClicked);
+        }
+        if (levBackBtn != null)
+        {
+            levBackBtn.onClick.RemoveAllListeners();
+            levBackBtn.onClick.AddListener(OnLevelBackButtonClicked);
         }
 
         SetTargetName();
@@ -112,11 +123,71 @@ public class GameManager : MonoBehaviour
         if (isCorrect)
         {
             correctAnswers++;
+            levelCorrectAnswers++;
         }
         else
         {
             wrongAnswers++;
+            levelWrongAnswers++;
         }
+        levelProgressDirty = true;
+    }
+
+    public void ResetLevelProgress()
+    {
+        levelCorrectAnswers = 0;
+        levelWrongAnswers = 0;
+        levelProgressDirty = false;
+    }
+
+    public void SaveCurrentLevelResult()
+    {
+        if (LevelData.instance == null)
+        {
+            Debug.LogWarning("[GameManager] Cannot save level result because LevelData.instance is null.");
+            return;
+        }
+
+        int level = Mathf.Clamp(LevelData.instance.levelIndex, 1, 5);
+        int questionCount = targetName != null ? targetName.Length : 0;
+        int score = questionCount > 0
+            ? Mathf.Clamp(Mathf.RoundToInt(levelCorrectAnswers * 25f / questionCount), 0, 25)
+            : 0;
+
+        if (SceneManagerScript.Instance != null)
+        {
+            SceneManagerScript.Instance.SaveCubeLevelResult(
+                level,
+                score,
+                levelCorrectAnswers,
+                levelWrongAnswers,
+                levelCorrectAnswers + levelWrongAnswers);
+            levelProgressDirty = false;
+        }
+        else
+        {
+            Debug.LogWarning("[GameManager] Cannot save level result because SceneManagerScript instance is null.");
+        }
+    }
+
+    public int GetCurrentLevelScore()
+    {
+        int questionCount = targetName != null ? targetName.Length : 0;
+        return questionCount > 0
+            ? Mathf.Clamp(Mathf.RoundToInt(levelCorrectAnswers * 25f / questionCount), 0, 25)
+            : 0;
+    }
+
+    public void GetCurrentLevelMetrics(out int correctAnswers, out int wrongAnswers, out int attempts)
+    {
+        correctAnswers = levelCorrectAnswers;
+        wrongAnswers = levelWrongAnswers;
+        attempts = levelCorrectAnswers + levelWrongAnswers;
+    }
+
+    public bool IsLevelProgressDirty()
+    {
+        return levelProgressDirty;
     }
 
     public GameSessionMetrics GetSessionMetrics()
@@ -252,6 +323,7 @@ public class GameManager : MonoBehaviour
 
     private void OnBackButtonClicked()
     {
+        SaveCurrentLevelResult();
         if (SceneManagerScript.Instance != null)
         {
             SceneManagerScript.Instance.BackToReactNative();
@@ -261,6 +333,12 @@ public class GameManager : MonoBehaviour
             Debug.LogWarning("[GameManager] SceneManagerScript instance not found.");
         }
     }
+
+    private void OnLevelBackButtonClicked()
+    {
+        SaveCurrentLevelResult();
+    }
+
     private void ActivateCurrentLevelCube()
     {
         if (LevelData.instance == null || levelCubeObj == null)
@@ -281,12 +359,22 @@ public class GameManager : MonoBehaviour
 
     public void LoadGameLevel(int val)
     {
-        SceneManagerScript.ClearSavedGameSessionExitPayload();
+        if (LevelData.instance == null)
+        {
+            LevelData.instance = FindObjectOfType<LevelData>();
+        }
+
+        if (LevelData.instance == null)
+        {
+            Debug.LogError("[GameManager] LoadGameLevel cannot run because no active LevelData instance exists in the scene.");
+            return;
+        }
 
         LevelData.instance.levelIndex = val;
+        ResetLevelProgress();
         SetTargetName();
 
-        if (LevelData.instance != null && levelText != null)
+        if (levelText != null)
         {
             if (LevelData.instance.levelIndex > 1)
             {
@@ -301,6 +389,12 @@ public class GameManager : MonoBehaviour
     }
     public void SetLevelObject()
     {
+        if (LevelData.instance == null)
+        {
+            Debug.LogError("[GameManager] SetLevelObject cannot run because LevelData.instance is null.");
+            return;
+        }
+
         switch (LevelData.instance.levelIndex)
         {
             case 1:
@@ -380,20 +474,31 @@ public class GameManager : MonoBehaviour
     }
     public void SetTargetName()
     {
+        if (LevelData.instance == null)
+        {
+            Debug.LogError("[GameManager] SetTargetName cannot run because LevelData.instance is null.");
+            return;
+        }
+
         if (backBtn != null)
         {
             backBtn.onClick.RemoveAllListeners();
             backBtn.onClick.AddListener(OnBackButtonClicked);
         }
+        if (levBackBtn != null)
+        {
+            levBackBtn.onClick.RemoveAllListeners();
+            levBackBtn.onClick.AddListener(OnLevelBackButtonClicked);
+        }
         if (targetName != null && targetName.Length > 0 && LevelData.instance.targetIndex >= 0 && LevelData.instance.targetIndex < targetName.Length)
         {
             targetTag = targetName[LevelData.instance.targetIndex];
             Debug.Log("target name---" + targetTag);
-            if (LevelData.instance.levelIndex == 1)
+            if (title != null && LevelData.instance.levelIndex == 1)
             {
                 title.text = "Put " + targetTag + " into cube";
             }
-            else
+            else if (title != null && targetColorName != null && LevelData.instance.targetIndex >= 0 && LevelData.instance.targetIndex < targetColorName.Length)
             {
                 title.text = "Put " + targetColorName[LevelData.instance.targetIndex] + " " + targetTag + " into cube";
             }

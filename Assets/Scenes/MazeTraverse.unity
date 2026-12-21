@@ -1006,9 +1006,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 542705267}
-        m_TargetAssemblyTypeName: SceneManagerScript, Assembly-CSharp
-        m_MethodName: BackToReactNative
+      - m_Target: {fileID: 1727803859}
+        m_TargetAssemblyTypeName: MazeTraverseManager, Assembly-CSharp
+        m_MethodName: OnBackToNativeClicked
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}

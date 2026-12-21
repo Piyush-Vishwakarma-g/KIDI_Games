@@ -31,8 +31,19 @@ public class BagGreatJobManager : MonoBehaviour
         else
         {
             gameObject.SetActive(false);
-            if (BagGameManager.instance.levelUp != null)
-                BagGameManager.instance.levelUp.SetActive(true);
+            if (BagGameManager.instance != null)
+            {
+                if (BagGameManager.instance.levelUp != null)
+                {
+                    BagGameManager.instance.levelUp.SetActive(true);
+                }
+                else
+                {
+                    Debug.LogWarning("[BagGreatJobManager] levelUp reference is null.");
+                }
+                BagGameManager.instance.MarkLevelCompleted();
+                BagGameManager.instance.SaveCurrentLevelResult();
+            }
         }
 
           if(BagLevelData.instance.targetIndex==3)

@@ -9,8 +9,20 @@ public class BagLevelUpManager : MonoBehaviour
 
     private void OnEnable()
     {
+        Debug.Log("[BagLevelUpManager] levelUp opened.");
+        if (BagGameManager.instance != null)
+        {
+            BagGameManager.instance.MarkLevelCompleted();
+            BagGameManager.instance.SaveCurrentLevelResult();
+        }
+        else
+        {
+            Debug.LogWarning("[BagLevelUpManager] BagGameManager.instance is null; level result was not saved.");
+        }
+
         if (BagLevelData.instance != null)
         {
+            Debug.Log($"[BagLevelUpManager] Incrementing Bag levelIndex from {BagLevelData.instance.levelIndex}.");
             BagLevelData.instance.levelIndex += 1;
         }
 

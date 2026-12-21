@@ -5,6 +5,7 @@ using UnityEngine.UI;
 
 public class RectTransformLerp : MonoBehaviour
 {
+    public static RectTransformLerp Instance { get; private set; }
     [Header("Assign in Inspector")]
     public RectTransform sourceRect;
     public RectTransform targetRect;
@@ -23,6 +24,87 @@ public class RectTransformLerp : MonoBehaviour
     [Tooltip("Force world-space positioning. Different parents are handled automatically.")]
     public bool matchWorldSpace = false;
     public int startIndex = 4; // Starting index for the tileRects array
+
+    void Awake()
+    {
+        Instance = this;
+    }
+
+    private int GetCompletedFlowerCount()
+    {
+        int count = 0;
+        if (plantAry != null)
+        {
+            foreach (GameObject plant in plantAry)
+            {
+                if (plant != null && plant.activeSelf) count++;
+            }
+        }
+        return count;
+    }
+
+    public int GetCurrentLevelScore()
+    {
+        int total = plantAry != null ? plantAry.Length : 0;
+        return total > 0 ? Mathf.Clamp(Mathf.RoundToInt(GetCompletedFlowerCount() * 25f / total), 0, 25) : 0;
+    }
+
+    public int GetProgressPercentage()
+    {
+        int total = plantAry != null ? plantAry.Length : 0;
+        return total > 0 ? Mathf.Clamp(Mathf.RoundToInt(GetCompletedFlowerCount() * 100f / total), 0, 100) : 0;
+    }
+
+    public void SaveCurrentLevelResult()
+    {
+        int completed = GetCompletedFlowerCount();
+        if (SceneManagerScript.Instance != null)
+        {
+            SceneManagerScript.Instance.SaveRobotLevelResult(1, GetCurrentLevelScore(), completed, 0, completed);
+            Debug.Log($"[RectTransformLerp] Saved Robot level 1: score={GetCurrentLevelScore()}, progress={GetProgressPercentage()}, correct={completed}");
+        }
+    }
+
+    public void GetCurrentLevelMetrics(out int correctAnswers, out int wrongAnswers, out int attempts)
+    {
+        correctAnswers = GetCompletedFlowerCount();
+        wrongAnswers = 0;
+        attempts = correctAnswers;
+    }
+
+    public bool IsLevelProgressDirty()
+    {
+        return GetCompletedFlowerCount() > 0;
+    }
+
+    public GameManager.GameSessionMetrics GetSessionMetrics()
+    {
+        int completed = GetCompletedFlowerCount();
+        int total = plantAry != null ? plantAry.Length : 0;
+        return new GameManager.GameSessionMetrics
+        {
+            correctAnswers = completed,
+            wrongAnswers = 0,
+            attempts = completed,
+            score = GetProgressPercentage(),
+            totalQuestions = total,
+            progressPercentage = GetProgressPercentage(),
+            level = 1,
+            durationSeconds = 0,
+            lastCheckpoint = completed,
+            isCompleted = total > 0 && completed >= total
+        };
+    }
+
+    public void OnBackToNativeClicked()
+    {
+        SaveCurrentLevelResult();
+        Debug.Log("[RectTransformLerp] Back to native clicked - Robot data saved.");
+        if (SceneManagerScript.Instance != null)
+        {
+            SceneManagerScript.Instance.BackToReactNative();
+        }
+    }
 
     void Start()
     {
@@ -45,6 +127,7 @@ public class RectTransformLerp : MonoBehaviour
     }
     public void OnBackButtonClick()
     {
+        SaveCurrentLevelResult();
         SceneManager.LoadScene("Robot");
     }
 
@@ -353,6 +436,7 @@ CheckRobotPositionAndSetButtons();
         if (allActive)
         {
             Debug.Log("All flowers are active!");
+            SaveCurrentLevelResult();
             greatJobUI.SetActive(true); // Activate the Great Job UI
         }
     }

@@ -12,6 +12,10 @@ public class TrainLevelUpManager : MonoBehaviour
 
         TrainGameManager gameManager = TrainGameManager.instance;
         TrainLevelData levelData = TrainLevelData.instance;
+        if (gameManager != null)
+        {
+            gameManager.SaveCurrentLevelResult();
+        }
         gameManager.audioSource.PlayOneShot(gameManager.BravoSound);
 
          Transform targetTrain = (levelData.levelIndex == 1) 
@@ -74,6 +78,10 @@ public class TrainLevelUpManager : MonoBehaviour
     }
     public void OnBackButtonClick()
     {
+        if (TrainGameManager.instance != null)
+        {
+            TrainGameManager.instance.SaveCurrentLevelResult();
+        }
         SceneManager.LoadScene("TrainGame");
     }
 }

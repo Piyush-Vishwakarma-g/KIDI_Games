@@ -8,6 +8,7 @@ public class BagGameManager : MonoBehaviour
 {
     public static BagGameManager instance;
     public Button backBtn;
+    public Button levelUPBackBtn;
      [Header("Audio Settings")]
     [SerializeField] private AudioSource audioSource;
     [SerializeField] private AudioClip BravoSound;
@@ -46,16 +47,22 @@ public class BagGameManager : MonoBehaviour
     [HideInInspector] public bool isDraggingUI;
     private int correctAnswers;
     private int wrongAnswers;
+    private int levelCorrectAnswers;
+    private int levelWrongAnswers;
+    private bool levelProgressDirty;
+    private bool levelCompleted;
     private float sessionStartTime;
 
-    private const int BagLevelCount = 2;
+    private const int BagLevelCount = 1;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     public void Start()
     {
         correctAnswers = 0;
         wrongAnswers = 0;
+        ResetLevelProgress();
         sessionStartTime = Time.realtimeSinceStartup;
+        Debug.Log("[BagGameManager] Start - Bag level state initialized.");
 
         // FIX 1: Proper Button OnClick listener assignment
         if (backBtn != null)
@@ -86,6 +93,8 @@ public class BagGameManager : MonoBehaviour
     }
     public void OnBackButtonClick()
     {
+        Debug.Log("[BagGameManager] levelUPBackBtn clicked - saving Bag level before scene reload.");
+        SaveCurrentLevelResult();
         SceneManager.LoadScene("BagGame");
     }
     public void PlayGoodJobAudio()
@@ -194,11 +203,67 @@ public class BagGameManager : MonoBehaviour
         if (isCorrect)
         {
             correctAnswers++;
+            levelCorrectAnswers++;
         }
         else
         {
             wrongAnswers++;
+            levelWrongAnswers++;
         }
+        levelProgressDirty = true;
+    }
+
+    public void ResetLevelProgress()
+    {
+        levelCorrectAnswers = 0;
+        levelWrongAnswers = 0;
+        levelProgressDirty = false;
+        levelCompleted = false;
+    }
+
+    public void MarkLevelCompleted()
+    {
+        levelCompleted = true;
+    }
+
+    public void SaveCurrentLevelResult()
+    {
+        if (SceneManagerScript.Instance != null)
+        {
+            int score = GetCurrentLevelScore();
+            SceneManagerScript.Instance.SaveBagLevelResult(
+                1,
+                score,
+                levelCorrectAnswers,
+                levelWrongAnswers,
+                levelCorrectAnswers + levelWrongAnswers);
+            levelProgressDirty = false;
+            Debug.Log($"[BagGameManager] Saved Bag level 1: score={score}, correct={levelCorrectAnswers}, wrong={levelWrongAnswers}, attempts={levelCorrectAnswers + levelWrongAnswers}");
+        }
+        else
+        {
+            Debug.LogWarning("[BagGameManager] Cannot save level result because SceneManagerScript instance is null.");
+        }
+    }
+
+    public int GetCurrentLevelScore()
+    {
+        int questionCount = targetName != null ? targetName.Length : 0;
+        return questionCount > 0
+            ? Mathf.Clamp(Mathf.RoundToInt(levelCorrectAnswers * 25f / questionCount), 0, 25)
+            : 0;
+    }
+
+    public void GetCurrentLevelMetrics(out int correctAnswers, out int wrongAnswers, out int attempts)
+    {
+        correctAnswers = levelCorrectAnswers;
+        wrongAnswers = levelWrongAnswers;
+        attempts = levelCorrectAnswers + levelWrongAnswers;
+    }
+
+    public bool IsLevelProgressDirty()
+    {
+        return levelProgressDirty;
     }
 
     public GameManager.GameSessionMetrics GetSessionMetrics()
@@ -240,8 +305,7 @@ public class BagGameManager : MonoBehaviour
 
     public bool IsGameCompleted()
     {
-        return BagLevelData.instance != null &&
-               BagLevelData.instance.levelIndex > BagLevelCount;
+        return levelCompleted;
     }
 
     public void EndUiDrag()
@@ -260,13 +324,16 @@ public class BagGameManager : MonoBehaviour
     }
      private void OnBackButtonClicked()
     {
+        Debug.Log("[BagGameManager] backBtn clicked - calculating and saving Bag session data before BackToReactNative.");
+        SaveCurrentLevelResult();
         if (SceneManagerScript.Instance != null)
         {
+            Debug.Log($"[BagGameManager] BackToReactNative payload values - correct={levelCorrectAnswers}, wrong={levelWrongAnswers}, attempts={levelCorrectAnswers + levelWrongAnswers}, levelScore={GetCurrentLevelScore()}.");
             SceneManagerScript.Instance.BackToReactNative();
         }
         else
         {
-            Debug.LogWarning("[GameManager] SceneManagerScript instance not found.");
+            Debug.LogWarning("[BagGameManager] SceneManagerScript instance not found.");
         }
     }
 }

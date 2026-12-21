@@ -13,13 +13,6 @@ public class FinanceManagerEditor : Editor
         while (property.NextVisible(enterChildren))
         {
             enterChildren = false;
-
-            if (property.isArray)
-            {
-                EditorGUILayout.LabelField(property.displayName, property.arraySize.ToString());
-                continue;
-            }
-
             EditorGUILayout.PropertyField(property, true);
         }
 

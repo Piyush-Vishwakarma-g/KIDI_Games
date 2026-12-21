@@ -25,6 +25,10 @@ public class TraverseGreatJobManager : MonoBehaviour
     {
         yield return new WaitForSeconds(1f);
         gameObject.SetActive(false);
+        if (MazeTraverseManager.instance != null)
+        {
+            MazeTraverseManager.instance.SaveCurrentLevelResult();
+        }
         if(MazeTraverseManager.instance.mazeLevelIndex==3)
         {
             mobileTTS.SpeakTxt("Bravo! Well done! You succeeded, try it without the tablet.");
