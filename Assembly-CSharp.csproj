@@ -62,8 +62,10 @@
     <Compile Include="Assets\BlueTrain\TrainTryManager.cs" />
     <Compile Include="Assets\Scripts\MazeSceneAutoFixer.cs" />
     <Compile Include="Assets\FastIK\Scripts\Sample\SampleProcedualAnimation.cs" />
+    <Compile Include="Assets\Lab3Manager.cs" />
     <Compile Include="Assets\AvatarGameManager.cs" />
     <Compile Include="Assets\FastIK\Scripts\FastIK\FastIKCCD.cs" />
+    <Compile Include="Assets\VolcanoEruptionVFXSpawner.cs" />
     <Compile Include="Assets\Scripts\TraversePathUnity6\TraversePathGame.cs" />
     <Compile Include="Assets\RectTransformLerp.cs" />
     <Compile Include="Assets\BagGame\Scripts\BagTryAgainJobManager.cs" />
@@ -76,6 +78,8 @@
     <Compile Include="Assets\Lab4SimpleUIDrag.cs" />
     <Compile Include="Assets\WaypointMover.cs" />
     <Compile Include="Assets\Lab4Manager.cs" />
+    <Compile Include="Assets\DragBreakerandTigger.cs" />
+    <Compile Include="Assets\DragErlementryandTigger.cs" />
     <Compile Include="Assets\BlueTrain\TrainLevelUpManager.cs" />
     <Compile Include="Assets\3D Laboratory Environment with Appratus\Prefabs\GranularController.cs" />
     <Compile Include="Assets\BlueTrain\TrainLevelData.cs" />
@@ -84,6 +88,7 @@
     <Compile Include="Assets\Scripts\ShapeTracer.cs" />
     <Compile Include="Assets\Scripts\UnityMessageManager.cs" />
     <Compile Include="Assets\FastIK\Scripts\FastIK\FastIKFabric.cs" />
+    <Compile Include="Assets\DottedLineBetweenObjects.cs" />
     <Compile Include="Assets\Scripts\DraggableContainer.cs" />
     <Compile Include="Assets\3D Laboratory Environment with Appratus\Liquid\Scripts\MotionDetect.cs" />
     <Compile Include="Assets\TraverseLevelUpManager.cs" />
@@ -92,9 +97,13 @@
     <Compile Include="Assets\SimpleAudioPlayerTraversePath.cs" />
     <Compile Include="Assets\RobotGreatJobManager.cs" />
     <Compile Include="Assets\Maze\RuntimePathDrawer.cs" />
+    <Compile Include="Assets\Scripts\BeakerSequenceRunner.cs" />
     <Compile Include="Assets\3D Laboratory Environment with Appratus\Prefabs\Granular3DController.cs" />
     <Compile Include="Assets\TouchDragWaypointMover.cs" />
     <Compile Include="Assets\Scripts\ReactionController.cs" />
+    <Compile Include="Assets\ValcanoManager.cs" />
+    <Compile Include="Assets\Scripts\Drag3dObjectToTarget.cs" />
+    <Compile Include="Assets\Lab4TitleDataManager.cs" />
     <Compile Include="Assets\SceneManagerScript.cs" />
     <Compile Include="Assets\RNBridge.cs" />
     <Compile Include="Assets\TouchDragLab4CubeWaypointMover.cs" />
@@ -103,6 +112,7 @@
     <Compile Include="Assets\Scripts\SimpleUIDrag.cs" />
     <Compile Include="Assets\Scripts\TraversePathUnity6\FingerGuide.cs" />
     <Compile Include="Assets\TutorialInfo\Scripts\Readme.cs" />
+    <Compile Include="Assets\TryJobManager.cs" />
     <Compile Include="Assets\Scripts\RNManager.cs" />
     <Compile Include="Assets\Scripts\BagSimpleUIDrag.cs" />
     <Compile Include="Assets\BlueTrain\ObjectMover.cs" />
@@ -128,6 +138,7 @@
     <Compile Include="Assets\Scripts\SafetyManager.cs" />
     <Compile Include="Assets\Scripts\GameManager.cs" />
     <Compile Include="Assets\Maze\PathManager.cs" />
+    <Compile Include="Assets\Scripts\DragObjectAndTriggerAnim.cs" />
     <Compile Include="Assets\TouchDragVinegarWaypointMover.cs" />
     <Compile Include="Assets\BagGame\Scripts\BagLevelUpManager.cs" />
     <Compile Include="Assets\chemistryGreatManager.cs" />
@@ -166,6 +177,7 @@
     <None Include="Assets\Fonts\montserrat\OFL.txt" />
     <None Include="Assets\TextMesh Pro\Resources\LineBreaking Following Characters.txt" />
     <None Include="Assets\Fonts\Noto_Sans\README.txt" />
+    <None Include="Assets\Scenes\ChemistryScene\Volcano_3D_Asset_Package\README.txt" />
     <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF-Mobile Masking.shader" />
     <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF Overlay.shader" />
     <None Include="Assets\TextMesh Pro\Shaders\TMP_Bitmap-Mobile.shader" />

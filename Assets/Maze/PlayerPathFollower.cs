@@ -78,7 +78,8 @@ public class PlayerPathFollower : MonoBehaviour
         if (pathManager == null || pathManager.waypoints == null || pathManager.waypoints.Count == 0)
             return;
 
-        if (currentWaypointIndex >= pathManager.waypoints.Count)
+        int totalWaypoints = pathManager.waypoints.Count;
+        if (currentWaypointIndex >= totalWaypoints)
             return;
 
         Transform targetWaypoint = pathManager.waypoints[currentWaypointIndex];
@@ -90,24 +91,16 @@ public class PlayerPathFollower : MonoBehaviour
 
         Vector3 targetPosition = targetWaypoint.position;
 
-        // Dynamic catch-up speed: agar user aage tezi se draw kare to character sath sath pahuche
-        float distanceToLead = Vector3.Distance(transform.position, pathManager.waypoints[pathManager.waypoints.Count - 1].position);
-        float currentSpeed = moveSpeed;
-        if (distanceToLead > 0.5f)
-        {
-            currentSpeed = Mathf.Max(moveSpeed, distanceToLead * 4f);
-        }
-
-        // Position movement: waypoint ki taraf move karein
+        // Optimized smooth movement without heavy distance calculations every frame
         transform.position = Vector3.MoveTowards(
             transform.position,
             targetPosition,
-            currentSpeed * Time.deltaTime
+            moveSpeed * Time.deltaTime
         );
 
-        // Rotation: jidhar move kar raha hai udhar face karein
-        Vector3 direction = (targetPosition - transform.position).normalized;
-        if (direction != Vector3.zero)
+        // Rotation: jidhar move kar raha hai udhar face karein (optimized check)
+        Vector3 direction = targetPosition - transform.position;
+        if (direction.sqrMagnitude > 0.001f)
         {
             if (direction.x < -0.05f)
             {
@@ -120,16 +113,14 @@ public class PlayerPathFollower : MonoBehaviour
         }
 
         // Agar current waypoint tak pahunch gaya
-        if (Vector3.Distance(transform.position, targetPosition) <= 0.05f)
+        if (Vector3.SqrMagnitude(transform.position - targetPosition) <= 0.0025f) // 0.05f squared
         {
-            // Aage aur waypoints hain to agle waypoint ki taraf badhein
-            if (currentWaypointIndex < pathManager.waypoints.Count - 1)
+            if (currentWaypointIndex < totalWaypoints - 1)
             {
                 currentWaypointIndex++;
             }
             else if (hasFinishedPath)
             {
-                // Target reach ho chuka hai aur character bhi target tak pahunch gaya
                 OnPathCompleted();
             }
         }

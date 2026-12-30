@@ -53,10 +53,13 @@
     <Compile Include="Assets\TutorialInfo\Scripts\Editor\ReadmeEditor.cs" />
     <Compile Include="Assets\Editor\ProjectSetupWizard.cs" />
     <Compile Include="Assets\Editor\MazeAutoSetup.cs" />
+    <Compile Include="Assets\Editor\New Folder\AutoSetupDragBeaker.cs" />
     <Compile Include="Assets\Editor\ChemistryLabSceneBuilder.cs" />
     <Compile Include="Assets\Editor\CreateDottedTexture.cs" />
     <Compile Include="Assets\Editor\WhiteFoamVFXGenerator.cs" />
     <Compile Include="Assets\Editor\FinanceManagerEditor.cs" />
+    <Compile Include="Assets\Editor\VolcanoLavaVFXBuilder.cs" />
+    <Compile Include="Assets\Editor\AndroidArm64BuildConfigurator.cs" />
     <Compile Include="Assets\Editor\AutomaticSceneGenerator.cs" />
     <Compile Include="Assets\Ash Assets\Control Rig\Editor\ControlRigBuilder.cs" />
   </ItemGroup>

@@ -13,6 +13,8 @@ public class SceneManagerScript : MonoBehaviour
     private const string RobotLevelResultPrefsPrefix = "ROBOT_LEVEL_RESULT_";
     private const string MazeLevelResultPrefsPrefix = "MAZE_LEVEL_RESULT_";
     private const string FinanceLevelResultPrefsPrefix = "FINANCE_LEVEL_RESULT_";
+    private const string ChemistryLab1LevelResultPrefsPrefix = "CHEMISTRY_LAB1_LEVEL_RESULT_";
+    public const string Lab4LevelResultPrefsPrefix = "CHEMISTRY_LAB4_LEVEL_RESULT_";
     private const int CubeLevelCount = 5;
     private const int BagLevelCount = 1;
     private const int TrainLevelCount = 5;
@@ -20,6 +22,7 @@ public class SceneManagerScript : MonoBehaviour
     private const int RobotLevelCount = 1;
     private const int MazeLevelCount = 1;
     private const int FinanceLevelCount = 1;
+    private const int Lab4LevelCount = 1;
 
     private void Awake()
     {
@@ -124,7 +127,61 @@ public class SceneManagerScript : MonoBehaviour
         {
             PlayerPrefs.DeleteKey(FinanceLevelResultPrefsPrefix + level);
         }
+        for (int level = 1; level <= 1; level++)
+        {
+            PlayerPrefs.DeleteKey(ChemistryLab1LevelResultPrefsPrefix + level);
+        }
+        for (int level = 1; level <= Lab4LevelCount; level++)
+        {
+            PlayerPrefs.DeleteKey(Lab4LevelResultPrefsPrefix + level);
+        }
         PlayerPrefs.Save();
+    }
+
+    public void SaveChemistryLab4LevelResult(
+        int level,
+        int score,
+        int correctAnswers,
+        int wrongAnswers,
+        int attempts)
+    {
+        SaveSingleLevelResult(
+            Lab4LevelResultPrefsPrefix,
+            Lab4LevelCount,
+            "Chemistry Lab4 1",
+            level,
+            score,
+            correctAnswers,
+            wrongAnswers,
+            attempts);
+    }
+
+    public void SaveChemistryLab1LevelResult(
+        int level,
+        int score,
+        int correctAnswers,
+        int wrongAnswers,
+        int attempts)
+    {
+        if (level < 1 || level > 1)
+        {
+            Debug.LogWarning($"[SceneManagerScript] Invalid Chemistry Lab1 level {level}.");
+            return;
+        }
+
+        CubeLevelResult result = new CubeLevelResult
+        {
+            level = level,
+            score = Mathf.Clamp(score, 0, 25),
+            correctAnswers = Mathf.Max(0, correctAnswers),
+            wrongAnswers = Mathf.Max(0, wrongAnswers),
+            attempts = Mathf.Max(0, attempts)
+        };
+
+        string json = JsonUtility.ToJson(result);
+        PlayerPrefs.SetString(ChemistryLab1LevelResultPrefsPrefix + level, json);
+        PlayerPrefs.Save();
+        Debug.Log($"[SceneManagerScript] Saved Chemistry Lab1 level result: key={ChemistryLab1LevelResultPrefsPrefix + level}, json={json}");
     }
 
     public void SaveRobotLevelResult(int level, int score, int correctAnswers, int wrongAnswers, int attempts)
@@ -273,6 +330,19 @@ public class SceneManagerScript : MonoBehaviour
         }
 
         return JsonUtility.FromJson<CubeLevelResult>(PlayerPrefs.GetString(key));
+    }
+
+    private CubeLevelResult GetChemistryLab1LevelResult(int level)
+    {
+        string key = ChemistryLab1LevelResultPrefsPrefix + level;
+        return PlayerPrefs.HasKey(key)
+            ? JsonUtility.FromJson<CubeLevelResult>(PlayerPrefs.GetString(key))
+            : null;
+    }
+
+    private CubeLevelResult GetChemistryLab4LevelResult(int level)
+    {
+        return GetSingleLevelResult(Lab4LevelResultPrefsPrefix, level);
     }
 
     private CubeLevelResult GetTrainLevelResult(int level)
@@ -587,6 +657,156 @@ public class SceneManagerScript : MonoBehaviour
                 liveAttempts: liveAttempts,
                 liveScore: liveAvailable ? FinanceManager.Instance.GetCurrentLevelScore() : 0);
         }
+        else if (activeSceneName == "Lab1")
+        {
+            System.Collections.Generic.List<CubeLevelResult> savedLevels =
+                new System.Collections.Generic.List<CubeLevelResult>();
+            CubeLevelResult savedResult = GetChemistryLab1LevelResult(1);
+            bool needsLiveResult =
+                ChemistryLab1Manager.instance != null &&
+                ChemistryLab1Manager.instance.IsLevelProgressDirty();
+
+            if (savedResult != null)
+            {
+                savedLevels.Add(savedResult);
+            }
+
+            if (needsLiveResult || savedResult == null)
+            {
+                if (ChemistryLab1Manager.instance != null)
+                {
+                    int levelCorrectAnswers;
+                    int levelWrongAnswers;
+                    int levelAttempts;
+                    ChemistryLab1Manager.instance.GetCurrentLevelMetrics(
+                        out levelCorrectAnswers,
+                        out levelWrongAnswers,
+                        out levelAttempts);
+                    CubeLevelResult liveResult = new CubeLevelResult
+                    {
+                        level = 1,
+                        score = ChemistryLab1Manager.instance.GetCurrentLevelScore(),
+                        correctAnswers = levelCorrectAnswers,
+                        wrongAnswers = levelWrongAnswers,
+                        attempts = levelAttempts
+                    };
+
+                    savedLevels.RemoveAll(result => result.level == 1);
+                    savedLevels.Add(liveResult);
+                }
+            }
+
+            savedLevels.Sort((left, right) => left.level.CompareTo(right.level));
+            levelData = savedLevels.ToArray();
+            playedLevels = levelData.Length > 0 ? new int[] { 1 } : null;
+            levelsPlayed = playedLevels != null ? playedLevels.Length : 0;
+            cubeAggregateScore = 0;
+            payloadCorrectAnswers = 0;
+            payloadWrongAnswers = 0;
+            payloadAttempts = 0;
+            payloadLastCheckpoint = 0;
+
+            foreach (CubeLevelResult result in levelData)
+            {
+                cubeAggregateScore += result.score;
+                payloadCorrectAnswers += result.correctAnswers;
+                payloadWrongAnswers += result.wrongAnswers;
+                payloadAttempts += result.attempts;
+                payloadLastCheckpoint += result.correctAnswers;
+            }
+        }
+        else if (activeSceneName == "Lab4 1")
+        {
+            System.Collections.Generic.List<CubeLevelResult> savedLevels =
+                new System.Collections.Generic.List<CubeLevelResult>();
+            System.Collections.Generic.List<int> playedLevelNumbers =
+                new System.Collections.Generic.List<int>();
+
+            for (int level = 1; level <= Lab4LevelCount; level++)
+            {
+                CubeLevelResult result = GetChemistryLab4LevelResult(level);
+                if (result != null)
+                {
+                    savedLevels.Add(result);
+                    playedLevelNumbers.Add(level);
+                }
+            }
+
+            int currentLevel = Mathf.Clamp(metrics.level > 0 ? metrics.level : 1, 1, Lab4LevelCount);
+            CubeLevelResult currentSavedResult = GetChemistryLab4LevelResult(currentLevel);
+            bool currentNeedsLiveResult =
+                Lab4TitleDataManager.instance != null &&
+                Lab4TitleDataManager.instance.IsLevelProgressDirty();
+
+            if (currentNeedsLiveResult || currentSavedResult == null)
+            {
+                if (Lab4TitleDataManager.instance != null)
+                {
+                    if (!playedLevelNumbers.Contains(currentLevel))
+                    {
+                        playedLevelNumbers.Add(currentLevel);
+                    }
+
+                    int levelCorrectAnswers;
+                    int levelWrongAnswers;
+                    int levelAttempts;
+                    Lab4TitleDataManager.instance.GetCurrentLevelMetrics(
+                        out levelCorrectAnswers,
+                        out levelWrongAnswers,
+                        out levelAttempts);
+                    CubeLevelResult liveResult = new CubeLevelResult
+                    {
+                        level = currentLevel,
+                        score = Lab4TitleDataManager.instance.GetCurrentLevelScore(),
+                        correctAnswers = levelCorrectAnswers,
+                        wrongAnswers = levelWrongAnswers,
+                        attempts = levelAttempts
+                    };
+
+                    savedLevels.RemoveAll(result => result.level == currentLevel);
+                    savedLevels.Add(liveResult);
+                }
+            }
+
+            if (savedLevels.Count == 0)
+            {
+                CubeLevelResult defaultResult = new CubeLevelResult
+                {
+                    level = 1,
+                    score = 0,
+                    correctAnswers = 0,
+                    wrongAnswers = 0,
+                    attempts = 0
+                };
+                SaveChemistryLab4LevelResult(1, 0, 0, 0, 0);
+                savedLevels.Add(defaultResult);
+                if (!playedLevelNumbers.Contains(1))
+                {
+                    playedLevelNumbers.Add(1);
+                }
+                Debug.Log("[SceneManagerScript] No saved Lab4 1 level found; defaulted and saved level 1 in PlayerPrefs.");
+            }
+
+            playedLevelNumbers.Sort();
+            savedLevels.Sort((left, right) => left.level.CompareTo(right.level));
+            levelData = savedLevels.ToArray();
+            playedLevels = playedLevelNumbers.Count > 0 ? playedLevelNumbers.ToArray() : new int[] { 1 };
+            levelsPlayed = playedLevels.Length;
+            cubeAggregateScore = 0;
+            payloadCorrectAnswers = 0;
+            payloadWrongAnswers = 0;
+            payloadAttempts = 0;
+            payloadLastCheckpoint = 0;
+
+            foreach (CubeLevelResult result in levelData)
+            {
+                cubeAggregateScore += result.score;
+                payloadCorrectAnswers += result.correctAnswers;
+                payloadWrongAnswers += result.wrongAnswers;
+                payloadAttempts += result.attempts;
+                payloadLastCheckpoint += result.correctAnswers;
+            }
+        }
         else if (activeSceneName == "BagGame")
         {
             System.Collections.Generic.List<CubeLevelResult> savedLevels =
@@ -657,10 +877,12 @@ public class SceneManagerScript : MonoBehaviour
             type = "GAME_SESSION_EXIT",
             sceneName = activeSceneName,
             status = status,
-            score = activeSceneName == "CubeGame" || activeSceneName == "TrainGame" || activeSceneName == "BagGame" || activeSceneName == "AvatarGame" || activeSceneName == "Robot" || activeSceneName == "MazeTraverse" || activeSceneName == "Finance"
+            score = activeSceneName == "CubeGame" || activeSceneName == "TrainGame" || activeSceneName == "BagGame" || activeSceneName == "AvatarGame" || activeSceneName == "Robot" || activeSceneName == "MazeTraverse" || activeSceneName == "Finance" || activeSceneName == "Lab1" || activeSceneName == "Lab4 1"
                 ? Mathf.Clamp(cubeAggregateScore, 0, 100)
                 : metrics.score,
-            totalQuestions = metrics.totalQuestions,
+            totalQuestions = activeSceneName == "Lab4 1"
+                ? Mathf.Max(1, metrics.totalQuestions)
+                : metrics.totalQuestions,
             correctAnswers = payloadCorrectAnswers,
             wrongAnswers = payloadWrongAnswers,
             attempts = payloadAttempts,
@@ -670,10 +892,14 @@ public class SceneManagerScript : MonoBehaviour
                     ? Mathf.Clamp(metrics.progressPercentage, 0, 100)
                     : activeSceneName == "AvatarGame"
                         ? (payloadCorrectAnswers > 0 ? 100 : 0)
-                        : activeSceneName == "Robot" || activeSceneName == "MazeTraverse" || activeSceneName == "Finance"
+                        : activeSceneName == "Robot" || activeSceneName == "MazeTraverse" || activeSceneName == "Finance" || activeSceneName == "Lab1"
                             ? Mathf.Clamp(metrics.progressPercentage, 0, 100)
-                            : metrics.progressPercentage,
-            level = metrics.level,
+                            : activeSceneName == "Lab4 1"
+                                ? Mathf.Clamp(metrics.progressPercentage > 0 ? metrics.progressPercentage : Mathf.RoundToInt(cubeAggregateScore * 100f / (Lab4LevelCount * 25f)), 0, 100)
+                                : metrics.progressPercentage,
+            level = activeSceneName == "Lab4 1"
+                ? Mathf.Max(1, metrics.level)
+                : metrics.level,
             durationSeconds = metrics.durationSeconds,
             lastCheckpoint = payloadLastCheckpoint,
             levelsPlayed = levelsPlayed,
@@ -752,6 +978,18 @@ public class SceneManagerScript : MonoBehaviour
 
     private GameManager.GameSessionMetrics GetSessionMetrics(string sceneName)
     {
+        if (sceneName == "Lab4 1")
+        {
+            return Lab4TitleDataManager.instance != null
+                ? Lab4TitleDataManager.instance.GetSessionMetrics()
+                : default;
+        }
+        if (sceneName == "Lab1")
+        {
+            return ChemistryLab1Manager.instance != null
+                ? ChemistryLab1Manager.instance.GetSessionMetrics()
+                : default;
+        }
         if (sceneName == "BagGame")
         {
             return BagGameManager.instance != null

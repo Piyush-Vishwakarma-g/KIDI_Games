@@ -4,6 +4,7 @@
 TagManager:
   serializedVersion: 3
   tags:
+  - Beaker
   - cube
   - square
   - triangle
@@ -22,6 +23,11 @@ TagManager:
   - coat
   - mask
   - gloves
+  - erlementry
+  - hot
+  - hotBtn
+  - elementry
+
   layers:
   - Default
   - TransparentFX

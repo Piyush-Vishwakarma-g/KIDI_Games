@@ -17,8 +17,17 @@ public class TouchDragVinegarWaypointMover : MonoBehaviour
     [SerializeField]
     private float rotationSpeed = 8f;
 
+    [SerializeField]
+    private float autoMoveSpeed = 2f;
+
+    [SerializeField]
+    private float lastWaypointRotationSpeed = 3f;
+
     public GameObject sodaAnim;
     public GameObject mixAnim;
+
+    [SerializeField]
+    private GameObject vinegarObject;
 
     [Header("Debug")]
     [SerializeField]
@@ -37,15 +46,16 @@ public class TouchDragVinegarWaypointMover : MonoBehaviour
     private Transform currentWaypoint;
     private Transform originalWaypoint;
     private Vector3 originalPosition;
-    private Vector3 originalRotation;
+    private Quaternion originalLocalRotation;
     private bool isDragging;
+    private bool isAutoMoving;
     private bool liquidSequenceStarted;
     private Plane dragPlane;
 
     private void Start()
     {
         originalPosition = transform.position;
-        originalRotation = transform.rotation.eulerAngles;
+        originalLocalRotation = transform.localRotation;
 
         if (dragCamera == null)
         {
@@ -116,7 +126,7 @@ public class TouchDragVinegarWaypointMover : MonoBehaviour
         else if (releasedThisFrame && isDragging)
         {
             transform.position = originalPosition;
-            transform.rotation = Quaternion.Euler(originalRotation);
+            transform.localRotation = originalLocalRotation;
             currentWaypoint = originalWaypoint;
             isDragging = false;
 
@@ -192,37 +202,39 @@ public class TouchDragVinegarWaypointMover : MonoBehaviour
 
         if (draggableHit.HasValue)
         {
-            isDragging = true;
-            dragPlane = new Plane(Vector3.forward, transform.position);
+            if (!isAutoMoving)
+            {
+                StartCoroutine(AutoMoveThroughWaypoints());
+            }
 
-            rigReferences = ResolveRigReferences(draggableHit.Value.collider);
-            if (rigReferences != null)
-            {
-                Transform leftHand = rigReferences.LeftHandRig != null
-                    ? rigReferences.LeftHandRig.data.tip
-                    : null;
-                Vector3 contactPoint = leftHand != null
-                    ? draggableHit.Value.collider.ClosestPoint(leftHand.position)
-                    : draggableHit.Value.point;
-                Vector3 towardGlassCenter =
-                    draggableHit.Value.collider.bounds.center - contactPoint;
-                if (towardGlassCenter.sqrMagnitude > 0.0001f)
-                {
-                    contactPoint += towardGlassCenter.normalized * handContactInset;
-                }
-                Vector3 handContactOffset =
-                    transform.InverseTransformPoint(contactPoint) +
-                    rightHandLocalOffset;
-                rigReferences.BeginLeftHandFollow(transform, handContactOffset);
-            }
-            else
-            {
-                Debug.LogError("No Rig_References found for the chemistry model; the left hand cannot follow the glass.", this);
-            }
+            // rigReferences = ResolveRigReferences(draggableHit.Value.collider);
+            // if (rigReferences != null)
+            // {
+            //     Transform leftHand = rigReferences.LeftHandRig != null
+            //         ? rigReferences.LeftHandRig.data.tip
+            //         : null;
+            //     Vector3 contactPoint = leftHand != null
+            //         ? draggableHit.Value.collider.ClosestPoint(leftHand.position)
+            //         : draggableHit.Value.point;
+            //     Vector3 towardGlassCenter =
+            //         draggableHit.Value.collider.bounds.center - contactPoint;
+            //     if (towardGlassCenter.sqrMagnitude > 0.0001f)
+            //     {
+            //         contactPoint += towardGlassCenter.normalized * handContactInset;
+            //     }
+            //     Vector3 handContactOffset =
+            //         transform.InverseTransformPoint(contactPoint) +
+            //         rightHandLocalOffset;
+            //     rigReferences.BeginLeftHandFollow(transform, handContactOffset);
+            // }
+            // else
+            // {
+            //     Debug.LogError("No Rig_References found for the chemistry model; the left hand cannot follow the glass.", this);
+            // }
 
             if (showDebugLogs)
             {
-                Debug.Log("DRAG START HO GAYA: " + gameObject.name);
+                Debug.Log("AUTO WAYPOINT MOVEMENT START HO GAYA: " + gameObject.name);
             }
         }
         else if (showDebugLogs && hits.Length > 0)
@@ -237,22 +249,22 @@ public class TouchDragVinegarWaypointMover : MonoBehaviour
 
     private Rig_References ResolveRigReferences(Collider draggableCollider)
     {
-        if (rigReferences != null)
-        {
-            return rigReferences;
-        }
+        // if (rigReferences != null)
+        // {
+        //     return rigReferences;
+        // }
 
-        GameObject modelObject = ChemistryLab1Manager.instance != null
-            ? ChemistryLab1Manager.instance.IntractableModelObject
-            : null;
-        if (modelObject != null)
-        {
-            rigReferences = modelObject.GetComponentInChildren<Rig_References>(true);
-            if (rigReferences != null)
-            {
-                return rigReferences;
-            }
-        }
+        // GameObject modelObject = ChemistryLab1Manager.instance != null
+        //     ? ChemistryLab1Manager.instance.IntractableModelObject
+        //     : null;
+        // if (modelObject != null)
+        // {
+        //     rigReferences = modelObject.GetComponentInChildren<Rig_References>(true);
+        //     if (rigReferences != null)
+        //     {
+        //         return rigReferences;
+        //     }
+        // }
 
         Rig_References[] candidates =
             FindObjectsByType<Rig_References>(FindObjectsSortMode.None);
@@ -376,6 +388,188 @@ public class TouchDragVinegarWaypointMover : MonoBehaviour
         ).sqrMagnitude;
         return closestPoint;
     }
+
+    private IEnumerator AutoMoveThroughWaypoints()
+    {
+        isAutoMoving = true;
+        isDragging = false;
+
+        int waypointCount = waypoints.transform.childCount;
+        for (int i = 0; i < waypointCount; i++)
+        {
+            yield return StartCoroutine(MoveSmoothly(
+                waypoints.transform.GetChild(i).position));
+        }
+
+        yield return StartCoroutine(RotateSmoothly(
+            Quaternion.Euler(0f, 0f, 90f)));
+        yield return StartCoroutine(PlaySodaAnimationOnce());
+
+        if (mixAnim != null)
+        {
+            mixAnim.SetActive(true);
+        }
+
+        if (vinegarObject != null)
+        {
+            vinegarObject.SetActive(false);
+        }
+        else
+        {
+            Transform vinegarChild = FindVinegarChild();
+            if (vinegarChild != null)
+            {
+                vinegarChild.gameObject.SetActive(false);
+            }
+        }
+
+        yield return new WaitForSeconds(2f);
+        yield return StartCoroutine(MoveAndRotateSmoothly(
+            originalPosition,
+            originalLocalRotation));
+
+        if (ChemistryLab1Manager.instance != null &&
+            ChemistryLab1Manager.instance.greatObj != null)
+        {
+            ChemistryLab1Manager.instance.MarkLevelCompleted();
+            ChemistryLab1Manager.instance.greatObj.SetActive(true);
+        }
+
+        isAutoMoving = false;
+    }
+
+    private IEnumerator MoveAndRotateSmoothly(
+        Vector3 destination,
+        Quaternion targetLocalRotation)
+    {
+        Vector3 startPosition = transform.position;
+        Quaternion startLocalRotation = transform.localRotation;
+        float distance = Vector3.Distance(startPosition, destination);
+        float duration = autoMoveSpeed > 0f ? distance / autoMoveSpeed : 0f;
+        duration = Mathf.Max(duration, 0.01f);
+        float elapsed = 0f;
+
+        while (elapsed < duration)
+        {
+            elapsed += Time.deltaTime;
+            float t = Mathf.Clamp01(elapsed / duration);
+            float smoothT = Mathf.SmoothStep(0f, 1f, t);
+            transform.position = Vector3.Lerp(
+                startPosition,
+                destination,
+                smoothT);
+            transform.localRotation = Quaternion.Slerp(
+                startLocalRotation,
+                targetLocalRotation,
+                smoothT);
+            yield return null;
+        }
+
+        transform.position = destination;
+        transform.localRotation = targetLocalRotation;
+    }
+
+    private IEnumerator MoveSmoothly(Vector3 destination)
+    {
+        Vector3 start = transform.position;
+        float distance = Vector3.Distance(start, destination);
+        float duration = autoMoveSpeed > 0f ? distance / autoMoveSpeed : 0f;
+        float elapsed = 0f;
+
+        while (elapsed < duration)
+        {
+            elapsed += Time.deltaTime;
+            float t = duration > 0f
+                ? Mathf.Clamp01(elapsed / duration)
+                : 1f;
+            transform.position = Vector3.Lerp(
+                start,
+                destination,
+                Mathf.SmoothStep(0f, 1f, t));
+            yield return null;
+        }
+
+        transform.position = destination;
+    }
+
+    private IEnumerator RotateSmoothly(Quaternion targetLocalRotation)
+    {
+        Quaternion startRotation = transform.localRotation;
+        float elapsed = 0f;
+
+        while (elapsed < 1f)
+        {
+            elapsed += Time.deltaTime * lastWaypointRotationSpeed;
+            transform.localRotation = Quaternion.Slerp(
+                startRotation,
+                targetLocalRotation,
+                Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(elapsed)));
+            yield return null;
+        }
+
+        transform.localRotation = targetLocalRotation;
+    }
+
+    private IEnumerator PlaySodaAnimationOnce()
+    {
+        if (sodaAnim == null)
+        {
+            yield break;
+        }
+
+        sodaAnim.SetActive(true);
+        Animator animator = sodaAnim.GetComponentInChildren<Animator>(true);
+        if (animator == null)
+        {
+            yield break;
+        }
+
+        animator.enabled = true;
+        animator.Rebind();
+        animator.Update(0f);
+        animator.Play("sodaanimation", 0, 0f);
+
+        AnimatorStateInfo state;
+        do
+        {
+            yield return null;
+            state = animator.GetCurrentAnimatorStateInfo(0);
+        }
+        while (!state.IsName("sodaanimation"));
+
+        do
+        {
+            yield return null;
+            state = animator.GetCurrentAnimatorStateInfo(0);
+        }
+        while (state.normalizedTime < 1f);
+
+        sodaAnim.SetActive(false);
+    }
+
+    private Transform FindVinegarChild()
+    {
+        foreach (Transform child in GetComponentsInChildren<Transform>(true))
+        {
+            if (child == transform)
+            {
+                continue;
+            }
+
+            string childName = child.name.ToLowerInvariant();
+            if (childName.Contains("vinegar") ||
+                childName.Contains("vineger") ||
+                childName.Contains("videgar") ||
+                childName.Contains("beaker liquid") ||
+                childName.Contains("liquid"))
+            {
+                return child;
+            }
+        }
+
+        return null;
+    }
+
     IEnumerator DisableLiquid()
     {
         mixAnim.SetActive(true);
@@ -392,6 +586,10 @@ public class TouchDragVinegarWaypointMover : MonoBehaviour
         yield return new WaitForSeconds(2f);
 
         mixAnim.SetActive(false);
+        if (ChemistryLab1Manager.instance != null)
+        {
+            ChemistryLab1Manager.instance.MarkLevelCompleted();
+        }
         ChemistryLab1Manager.instance.greatObj.SetActive(true);
 
           StopCoroutine(DisableLiquid2());

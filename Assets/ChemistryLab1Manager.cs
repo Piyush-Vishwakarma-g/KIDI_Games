@@ -1,5 +1,6 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class ChemistryLab1Manager : MonoBehaviour
@@ -19,7 +20,7 @@ public class ChemistryLab1Manager : MonoBehaviour
     public Button speakButton4;
     public GameObject bakingSoda;
     public GameObject vinegar;
-    public GameObject IntractableModelObject;
+    //public GameObject IntractableModelObject;
     public GameObject targetObject;
     public GameObject titleObject;
     public Button continueButton;
@@ -35,6 +36,20 @@ public class ChemistryLab1Manager : MonoBehaviour
 
     public GameObject greatObj;
     public GameObject tryObj;
+    public GameObject levelUPObj;
+    public GameObject levelUPBackBtn;
+
+    public GameObject backBtn;
+
+    public GameObject NextBtn;
+
+    private int levelCorrectAnswers;
+    private int levelWrongAnswers;
+    private bool levelCompleted;
+    private bool levelProgressDirty;
+    private float sessionStartTime;
+
+    private const int ChemistryLab1LevelCount = 1;
 
     void Awake()
     {
@@ -49,16 +64,24 @@ public class ChemistryLab1Manager : MonoBehaviour
     }
     void Start()
     {
-        if (IntractableModelObject != null)
-        {
-            IntractableModelObject.SetActive(false);
-        }
+        levelCorrectAnswers = 0;
+        levelWrongAnswers = 0;
+        levelCompleted = false;
+        levelProgressDirty = false;
+        sessionStartTime = Time.realtimeSinceStartup;
+
+        WireBackButtons();
+
+        //if (IntractableModelObject != null)
+        //{
+        //    IntractableModelObject.SetActive(false);
+        //}
 
         continueButton.interactable = false;
         modelUI.SetActive(false);
         modelUI2.SetActive(false);
         modelUI3.SetActive(false);
-
+        NextBtn.SetActive(false);
         if (speakButton == null)
         {
             Debug.LogError("Speak Button is not assigned.", this);
@@ -80,6 +103,110 @@ public class ChemistryLab1Manager : MonoBehaviour
         speakButton4.onClick.AddListener(OnSpeak4ButtonClick);
 
         addedSpeakButtonListener = true;
+    }
+
+    private void WireBackButtons()
+    {
+        if (backBtn != null)
+        {
+            Button backButton = backBtn.GetComponent<Button>();
+            if (backButton != null)
+            {
+                backButton.onClick.RemoveListener(OnBackButtonClicked);
+                backButton.onClick.AddListener(OnBackButtonClicked);
+            }
+        }
+    }
+
+    void Update()
+    {
+        if (worldUI != null &&
+            !worldUI.activeInHierarchy &&
+            NextBtn != null &&
+            NextBtn.activeInHierarchy)
+        {
+            NextBtn.SetActive(false);
+        }
+    }
+
+    public void OnLevelUpBackBtnClick()
+    {
+        SaveCurrentLevelResult();
+        levelUPObj.SetActive(false);
+        //worldUI.SetActive(true);
+        SceneManager.LoadScene("Lab1");
+    }
+
+    public void OnBackButtonClicked()
+    {
+        SaveCurrentLevelResult();
+        if (SceneManagerScript.Instance != null)
+        {
+            Debug.Log($"[ChemistryLab1Manager] BackToReactNative payload values - correct={levelCorrectAnswers}, wrong={levelWrongAnswers}, attempts={levelCorrectAnswers + levelWrongAnswers}, score={GetCurrentLevelScore()}, progress={GetSessionMetrics().progressPercentage}");
+            SceneManagerScript.Instance.BackToReactNative();
+        }
+    }
+
+    public void MarkLevelCompleted()
+    {
+        levelCompleted = true;
+        levelCorrectAnswers = 1;
+        levelWrongAnswers = 0;
+        levelProgressDirty = true;
+    }
+
+    public int GetCurrentLevelScore()
+    {
+        return levelCompleted ? 25 : 0;
+    }
+
+    public void SaveCurrentLevelResult()
+    {
+        if (SceneManagerScript.Instance != null)
+        {
+            SceneManagerScript.Instance.SaveChemistryLab1LevelResult(
+                1,
+                GetCurrentLevelScore(),
+                levelCorrectAnswers,
+                levelWrongAnswers,
+                levelCorrectAnswers + levelWrongAnswers);
+            levelProgressDirty = false;
+        }
+    }
+
+    public void GetCurrentLevelMetrics(
+        out int correctAnswers,
+        out int wrongAnswers,
+        out int attempts)
+    {
+        correctAnswers = levelCorrectAnswers;
+        wrongAnswers = levelWrongAnswers;
+        attempts = levelCorrectAnswers + levelWrongAnswers;
+    }
+
+    public bool IsLevelProgressDirty()
+    {
+        return levelProgressDirty;
+    }
+
+    public GameManager.GameSessionMetrics GetSessionMetrics()
+    {
+        int progressPercentage = levelCompleted ? 100 : 0;
+        return new GameManager.GameSessionMetrics
+        {
+            correctAnswers = levelCorrectAnswers,
+            wrongAnswers = levelWrongAnswers,
+            attempts = levelCorrectAnswers + levelWrongAnswers,
+            score = progressPercentage,
+            totalQuestions = 1,
+            progressPercentage = progressPercentage,
+            level = 1,
+            durationSeconds = Mathf.Max(
+                0,
+                Mathf.FloorToInt(Time.realtimeSinceStartup - sessionStartTime)),
+            lastCheckpoint = levelCorrectAnswers,
+            isCompleted = levelCompleted
+        };
     }
 
  public void OnenableWaypointMover()
@@ -157,18 +284,19 @@ public class ChemistryLab1Manager : MonoBehaviour
         targetObject.SetActive(true);
         continueButton.gameObject.SetActive(false);
         modelstable.SetActive(true);
+         NextBtn.SetActive(true);
         modelUI.SetActive(true);
         btnUI.SetActive(false);
-        if (IntractableModelObject != null)
-        {
-            IntractableModelObject.SetActive(true);
-            IntractableModelObject.transform.localPosition = new Vector3(0.00690759998f,0.300669998f,0.550000012f);
-            var rigReferences = IntractableModelObject.GetComponentInChildren<ControlRig.Rig_References>();
-            if (rigReferences != null)
-            {
-                rigReferences.SetHandsRelaxed();
-            }
-        }
+        //if (IntractableModelObject != null)
+        //{
+        //    IntractableModelObject.SetActive(true);
+        //    IntractableModelObject.transform.localPosition = new Vector3(0.00690759998f,0.300669998f,0.550000012f);
+        //    var rigReferences = IntractableModelObject.GetComponentInChildren<ControlRig.Rig_References>();
+        //    if (rigReferences != null)
+            //{
+           //     rigReferences.SetHandsRelaxed();
+           // }
+       // }
         bakingSoda.GetComponent<TouchDragWaypointMover>().enabled = false ;
         vinegar.GetComponent<TouchDragVinegarWaypointMover>().enabled = false;
         for (int i = 0; i < targetObject.transform.childCount; i++)

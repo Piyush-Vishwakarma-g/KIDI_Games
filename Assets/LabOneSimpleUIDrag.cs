@@ -6,7 +6,7 @@ public class LabOneSimpleUIDrag : MonoBehaviour, IBeginDragHandler, IDragHandler
     private RectTransform rectTransform;
     private RectTransform dragParent;
     private Vector2 startPosition;
-    private Vector2 previousPointerPosition;
+    private Vector3 pointerWorldOffset;
     private Camera mainCamera;
     private Canvas parentCanvas;
     private bool isDragging;
@@ -34,25 +34,24 @@ public class LabOneSimpleUIDrag : MonoBehaviour, IBeginDragHandler, IDragHandler
 
     public void OnBeginDrag(PointerEventData eventData)
     {
-        if (!TryGetPointerLocalPosition(eventData, out Vector2 pointerPosition))
+        if (!TryGetPointerWorldPosition(eventData, out Vector3 pointerWorldPosition))
         {
             return;
         }
 
         startPosition = rectTransform.anchoredPosition;
-        previousPointerPosition = pointerPosition;
+        pointerWorldOffset = rectTransform.position - pointerWorldPosition;
         isDragging = true;
     }
 
     public void OnDrag(PointerEventData eventData)
     {
-        if (!isDragging || !TryGetPointerLocalPosition(eventData, out Vector2 pointerPosition))
+        if (!isDragging || !TryGetPointerWorldPosition(eventData, out Vector3 pointerWorldPosition))
         {
             return;
         }
 
-        rectTransform.anchoredPosition += pointerPosition - previousPointerPosition;
-        previousPointerPosition = pointerPosition;
+        rectTransform.position = pointerWorldPosition + pointerWorldOffset;
     }
 
     public void OnEndDrag(PointerEventData eventData)
@@ -118,13 +117,22 @@ public class LabOneSimpleUIDrag : MonoBehaviour, IBeginDragHandler, IDragHandler
         }
     }
 
-    private bool TryGetPointerLocalPosition(PointerEventData eventData, out Vector2 localPosition)
+    private bool TryGetPointerWorldPosition(PointerEventData eventData, out Vector3 worldPosition)
     {
-        if (RectTransformUtility.ScreenPointToLocalPointInRectangle(
+        Camera uiCamera = null;
+        if (parentCanvas != null &&
+            parentCanvas.renderMode != RenderMode.ScreenSpaceOverlay)
+        {
+            uiCamera = parentCanvas.worldCamera != null
+                ? parentCanvas.worldCamera
+                : eventData.pressEventCamera;
+        }
+
+        if (RectTransformUtility.ScreenPointToWorldPointInRectangle(
                 dragParent,
                 eventData.position,
-                eventData.pressEventCamera,
-                out localPosition))
+                uiCamera,
+                out worldPosition))
         {
             return true;
         }

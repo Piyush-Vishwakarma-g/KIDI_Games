@@ -6,6 +6,7 @@ public class chemistryGreatManager : MonoBehaviour
 {
    private Coroutine disableCoroutine;
 
+
     private void OnEnable()
     {
         if (disableCoroutine != null)
@@ -21,7 +22,8 @@ public class chemistryGreatManager : MonoBehaviour
         
         
             gameObject.SetActive(false);
-            SceneManager.LoadScene("Lab4");
+            // SceneManager.LoadScene("Lab4");
+            ChemistryLab1Manager.instance.levelUPObj.SetActive(true);
             
     }
 

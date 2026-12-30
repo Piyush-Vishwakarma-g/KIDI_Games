@@ -10,9 +10,12 @@ public class Lab4Manager : MonoBehaviour
     private bool addedSpeakButtonListener;
 
     public MobileTTS mobileTTS;
+    public TMP_Text speakChangeButtonText;
     
     public GameObject bakingSoda;
     public GameObject vinegar;
+    public GameObject valcanoManagerObject  ;
+    public GameObject valcanoEffect;
 
     public GameObject cubeDropAnimation;
     public GameObject beakerCubeLiquid;
@@ -23,7 +26,12 @@ public class Lab4Manager : MonoBehaviour
      public GameObject elementryFlask;
      public GameObject hotplate;
 
-     public TouchDragLab4CubeWaypointMover cubeMover;
+     public DragObjectAndTriggerAnim DragObjectAndTriggerAnim;
+     public DragBreakerandTigger DragBreakerandTigger;
+     public DragErlementryandTigger DragErlementryandTigger;
+
+
+     //public TouchDragLab4CubeWaypointMover cubeMover;
      public TouchDragLab4ElemetryFlask elemetryFlaskMover;
      public TouchDragBreakerCubeLiquid beakerMover;
      
@@ -38,12 +46,14 @@ public class Lab4Manager : MonoBehaviour
     
     
     public GameObject btnUI;
-    public TextMeshProUGUI speakBtnText;
+    //public TextMeshProUGUI speakBtnText;
 
     public GameObject worldUI;
 
     public GameObject greatObj;
     public GameObject tryObj;
+    public GameObject backBtnLevelUPObj;
+    public Button backBtn;
 
     void Awake()
     {
@@ -60,9 +70,38 @@ public class Lab4Manager : MonoBehaviour
     {
         CheckAllUnableObjects();
         addedSpeakButtonListener = true;
-        cubeMover.enabled = false;
-        elemetryFlaskMover.enabled = false;
-        beakerMover.enabled = false;
+        DisableScripts();
+        // if (cubeMover != null)
+        //     cubeMover.enabled = false;
+        // else
+        //     Debug.LogError("Lab4Manager: cubeMover is not assigned.", this);
+
+        // if (elemetryFlaskMover != null)
+        //     elemetryFlaskMover.enabled = false;
+        // else
+        //     Debug.LogError("Lab4Manager: elemetryFlaskMover is not assigned.", this);
+
+        // if (beakerMover != null)
+        //     beakerMover.enabled = false;
+        // else
+        //     Debug.LogError("Lab4Manager: beakerMover is not assigned.", this);
+    }
+    private void DisableScripts()
+    {
+        if (DragObjectAndTriggerAnim != null)
+            DragObjectAndTriggerAnim.enabled = false;
+        else
+            Debug.LogError("Lab4Manager: DragObjectAndTriggerAnim is not assigned.", this);
+
+        if (DragBreakerandTigger != null)
+            DragBreakerandTigger.enabled = false;
+        else
+          //  Debug.LogError("Lab4Manager: DragBreakerandTigger is not assigned.", this);
+
+        if (DragErlementryandTigger != null)
+            DragErlementryandTigger.enabled = false;
+        //else
+          //  Debug.LogError("Lab4Manager: DragErlementryandTigger is not assigned.", this);
     }
 
  public void OnenableWaypointMover()

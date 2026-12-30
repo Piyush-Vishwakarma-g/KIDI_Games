@@ -111,6 +111,41 @@ public class TouchDragBreakerCubeLiquid : MonoBehaviour
             }
         }
     }
+    private void OnTriggerEnter(Collider other)
+    {
+        Debug.Log("[TouchDragBreakerCubeLiquid] OnTriggerEnter with " + other.gameObject.name);
+        if (other.CompareTag("Beaker") || other.name.Contains("Beaker"))
+        {
+            Debug.Log("[TouchDragBreakerCubeLiquid] Beaker collision detected. Updating speakChangeButtonText.");
+            // if (Lab4Manager.instance != null && Lab4Manager.instance.speakChangeButtonText != null)
+            // {
+            //     Lab4Manager.instance.speakChangeButtonText.text = "Put beaker liquid in erlemeyer flask";
+            //     Debug.Log("[TouchDragBreakerCubeLiquid] Successfully updated speakChangeButtonText!");
+            // }
+            // else
+            // {
+            //     Debug.LogWarning("[TouchDragBreakerCubeLiquid] Lab4Manager.instance or speakChangeButtonText is null!");
+            // }
+        }
+    }
+
+    private void OnCollisionEnter(Collision collision)
+    {
+        Debug.Log("[TouchDragBreakerCubeLiquid] OnCollisionEnter with " + collision.gameObject.name);
+        if (collision.gameObject.CompareTag("Beaker") || collision.gameObject.name.Contains("Beaker"))
+        {
+            Debug.Log("[TouchDragBreakerCubeLiquid] Beaker collision detected. Updating speakChangeButtonText.");
+            // if (Lab4Manager.instance != null && Lab4Manager.instance.speakChangeButtonText != null)
+            // {
+            //     Lab4Manager.instance.speakChangeButtonText.text = "Put beaker liquid in erlemeyer flask";
+            //     Debug.Log("[TouchDragBreakerCubeLiquid] Successfully updated speakChangeButtonText!");
+            // }
+            // else
+            // {
+            //     Debug.LogWarning("[TouchDragBreakerCubeLiquid] Lab4Manager.instance or speakChangeButtonText is null!");
+            // }
+        }
+    }
 
     private bool TryGetPointerInput(
         out Vector2 pointerPosition,
@@ -267,6 +302,11 @@ public class TouchDragBreakerCubeLiquid : MonoBehaviour
         Vector3 segment = Vector3.ProjectOnPlane(endPoint - startPoint, planeNormal);
         float segmentLengthSquared = segment.sqrMagnitude;
 
+            // if (Lab4Manager.instance != null && Lab4Manager.instance.speakChangeButtonText != null)
+            // {
+            //     Lab4Manager.instance.speakChangeButtonText.text = "Put beaker liquid in erlemeyer flask";
+            //     Debug.Log("[TouchDragBreakerCubeLiquid] Updated text at waypoint index 2/3.");
+            // }
         if (segmentLengthSquared < 0.0001f)
         {
             distanceSquared = Vector3.ProjectOnPlane(
@@ -307,7 +347,7 @@ IEnumerator AfterDelay()
             transform.rotation = Quaternion.Euler(0f, 0f, -90f);
             transform.GetChild(0).gameObject.SetActive(false);
             
-                Lab4Manager.instance.speakBtnText.text = "Great Job! Put erlenmeyer flask with water on hotplate.";
+               // Lab4Manager.instance.speakBtnText.text = "Great Job! Put erlenmeyer flask with water on hotplate.";
             cubeDropAnim.SetActive(true);
            Lab4Manager.instance.flaskLiquid.SetActive(true);
            Lab4Manager.instance.beakerCubeLiquid.SetActive(false);

@@ -1,10 +1,10 @@
 using System;
 using System.Collections;
+using System.Globalization;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.SceneManagement;
-using TMPro;
 
 public class FinanceManager : MonoBehaviour
 {
@@ -496,13 +496,32 @@ public class FinanceManager : MonoBehaviour
         {
             if (fourSelectedItemIndexes[i] != -1)
             {
-                float price;
-                if (float.TryParse(selectedItemsPriceAry[fourSelectedItemIndexes[i]], out price))
+                int index = fourSelectedItemIndexes[i];
+                float price = 0;
+                if (selectedItemsPriceAry != null && index >= 0 && index < selectedItemsPriceAry.Length)
                 {
-                    total += price;
+                    string priceStr = selectedItemsPriceAry[index];
+                    if (!string.IsNullOrEmpty(priceStr))
+                    {
+                        // Clean currency symbols or spaces if any
+                        priceStr = priceStr.Replace("€", "").Replace("$", "").Replace("£", "").Trim();
+                        if (float.TryParse(priceStr, NumberStyles.Any, CultureInfo.InvariantCulture, out price))
+                        {
+                            total += price;
+                        }
+                        else if (float.TryParse(priceStr, NumberStyles.Any, CultureInfo.CurrentCulture, out price))
+                        {
+                            total += price;
+                        }
+                        else
+                        {
+                            Debug.LogWarning($"[FinanceManager] Failed to parse price string '{selectedItemsPriceAry[index]}' at index {index}");
+                        }
+                    }
                 }
             }
         }
+        Debug.Log("[FinanceManager] CalculateTotalPrice result: " + total);
         return total;
     }
 

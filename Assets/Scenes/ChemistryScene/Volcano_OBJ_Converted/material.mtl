@@ -1,0 +1,26 @@
+# Material library converted from GLB
+newmtl Dark_Burgundy_Volcanic_Rock
+Ka 0.15 0.05 0.06
+Kd 1.0 1.0 1.0
+Ks 0.15 0.15 0.15
+Ns 32
+d 1.0
+illum 2
+map_Kd Dark_Burgundy_Volcanic_Rock.png
+
+newmtl Molten_Orange_Lava
+Ka 0.8 0.12 0.0
+Kd 1.0 1.0 1.0
+Ks 0.5 0.25 0.05
+Ns 64
+d 1.0
+illum 2
+map_Kd Molten_Orange_Lava.png
+
+newmtl Lava_Pool_7
+Ka 0.8 0.12 0.01
+Kd 1.0 0.36 0.05
+Ks 0.5 0.2 0.05
+Ns 64
+d 1.0
+illum 2

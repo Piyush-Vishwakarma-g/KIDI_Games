@@ -329,7 +329,7 @@ public class TouchDragLab4CubeWaypointMover : MonoBehaviour
                 Lab4Manager.instance.beakerMover.enabled = true;
                 this.gameObject.GetComponent<MeshRenderer>().enabled = false;
                 this.transform.GetChild(0).gameObject.SetActive(false);
-                Lab4Manager.instance.speakBtnText.text = "Great Job! Put beaker water in erlenmeyer flask.";
+                //Lab4Manager.instance.speakBtnText.text = "Great Job! Put beaker water in erlenmeyer flask.";
                 
                 //ChemistryLab1Manager.instance.modelUI4.SetActive(true);
                 //ChemistryLab1Manager.instance.modelUI3.SetActive(false);
